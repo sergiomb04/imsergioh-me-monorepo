@@ -7,20 +7,16 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 export default function NavbarComponent() {
-  const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const [openPathname, setOpenPathname] = useState(null);
+  const isOpen = openPathname !== null && openPathname === pathname;
 
   useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
+    if (!isOpen) return;
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key === "Escape") setOpenPathname(null);
     };
-    if (isOpen) {
-      document.addEventListener("keydown", handleKeyDown);
-    }
+    document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
@@ -83,7 +79,9 @@ export default function NavbarComponent() {
 
           <button
             type="button"
-            onClick={() => setIsOpen((prev) => !prev)}
+            onClick={() =>
+              setOpenPathname((prev) => (prev === pathname ? null : pathname))
+            }
             className="inline-flex items-center justify-center rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-white focus:outline-none md:hidden"
             aria-expanded={isOpen}
             aria-label="Abrir o cerrar menú de navegación"
@@ -105,7 +103,7 @@ export default function NavbarComponent() {
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setIsOpen(false)}
+                onClick={() => setOpenPathname(null)}
                 className={`block rounded-md px-3 py-2.5 text-sm transition-colors ${
                   isActive
                     ? "bg-zinc-900 text-white font-medium"
