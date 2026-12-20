@@ -101,6 +101,7 @@ export default function AdminShell({
             alt="SergioHub Logo"
             width={34}
             height={34}
+            quality={95}
             className="rounded-lg shadow-sm"
           />
           <div className="flex flex-col">
@@ -185,6 +186,7 @@ export default function AdminShell({
                   alt="SergioHub Logo"
                   width={38}
                   height={38}
+                  quality={95}
                   className="rounded-xl shadow-md transition-transform duration-200 group-hover:scale-105"
                 />
                 {isLoading ? (

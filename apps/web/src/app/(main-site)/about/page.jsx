@@ -180,7 +180,8 @@ export default function AboutMePage() {
                       src={item.imgSrc}
                       alt={item.imgAlt}
                       fill
-                      sizes="(max-width: 768px) 100vw, 38vw"
+                      quality={95}
+                      sizes="(max-width: 640px) 100vw, 1920px"
                       className="object-cover"
                     />
                   </div>

@@ -28,7 +28,8 @@ export default function PhotoArticle({
               src={imgSrc}
               alt={imgAlt}
               fill
-              sizes="(max-width: 768px) 100vw, 40vw"
+              quality={95}
+              sizes="(max-width: 640px) 100vw, 1920px"
             />
           </div>
         </div>

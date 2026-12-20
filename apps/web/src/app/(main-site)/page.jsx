@@ -102,7 +102,7 @@ export default function App() {
 
           <SubprojectArticle
             redirect="https://github.com/sergiomb04/LiveState"
-            backgroundImgUrl="/img/example/live-state.png"
+            backgroundImgUrl="/img/example/livestate.png"
             title="LiveState Framework"
             subtitle="Next.js ⟷ Java WebSockets"
             tags={["Java", "Next.js", "WebSockets", "Fullstack"]}

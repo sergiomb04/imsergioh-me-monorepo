@@ -10,7 +10,7 @@ const PROJECTS_DATA = [
     id: "livestate",
     category: "frameworks",
     redirect: "https://github.com/sergiomb04/LiveState",
-    backgroundImgUrl: "/img/example/live-state.png",
+    backgroundImgUrl: "/img/example/livestate.png",
     title: "LiveState Framework",
     subtitle: "Next.js (React) ⟷ Java WebSockets",
     tags: ["Java", "Next.js", "WebSockets", "Fullstack"],
