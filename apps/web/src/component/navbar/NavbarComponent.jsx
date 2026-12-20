@@ -5,9 +5,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { useDiscordAuth } from "@/context/DiscordAuthContext";
+import DiscordAuthButton from "@/component/discord/DiscordAuthButton";
 
 export default function NavbarComponent() {
   const pathname = usePathname();
+  const { authenticated, isInGuild } = useDiscordAuth();
+  const showDiscordContact = !(authenticated && isInGuild);
   const [openPathname, setOpenPathname] = useState(null);
   const isOpen = openPathname !== null && openPathname === pathname;
 
@@ -69,14 +73,20 @@ export default function NavbarComponent() {
             })}
           </div>
 
-          <Link
-            href="https://discord.gg/B6nxVFaZuq"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 rounded-md bg-white px-4 py-2 text-xs sm:text-sm font-bold tracking-wide text-zinc-950 transition-colors hover:bg-zinc-200"
-          >
-            Contacto
-          </Link>
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <DiscordAuthButton compact />
+
+            {showDiscordContact && (
+              <Link
+                href="https://discord.gg/B6nxVFaZuq"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 rounded-md bg-white px-4 py-2 text-xs sm:text-sm font-bold tracking-wide text-zinc-950 transition-colors hover:bg-zinc-200"
+              >
+                Contacto
+              </Link>
+            )}
+          </div>
 
           <button
             type="button"

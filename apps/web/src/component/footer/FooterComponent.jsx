@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import AvailabilityBadge from "@/component/badge/AvailabilityBadge";
+import { useDiscordAuth } from "@/context/DiscordAuthContext";
 import {
   FaDiscord,
   FaGithub,
@@ -13,6 +14,8 @@ import {
 } from "react-icons/fa6";
 
 export default function FooterComponent() {
+  const { authenticated, isInGuild } = useDiscordAuth();
+  const showDiscordContact = !(authenticated && isInGuild);
   const discordLink = "https://discord.gg/B6nxVFaZuq";
 
   const socialLinks = [
@@ -43,7 +46,9 @@ export default function FooterComponent() {
         { label: "Inicio", href: "/", internal: true },
         { label: "Proyectos", href: "/projects", internal: true },
         { label: "Sobre mí", href: "/about", internal: true },
-        { label: "Contacto", href: discordLink, external: true },
+        ...(showDiscordContact
+          ? [{ label: "Contacto", href: discordLink, external: true }]
+          : []),
       ],
     },
     {

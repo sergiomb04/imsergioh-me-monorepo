@@ -6,14 +6,15 @@ import me.imsergioh.webchat.instance.request.RequestType;
 import org.java_websocket.WebSocket;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 public class ConnectionsManager {
 
-    private static final Map<WebSocket, ClientConnection> connections = new HashMap<>();
+    private static final Map<WebSocket, ClientConnection> connections = new ConcurrentHashMap<>();
 
     public static void register(WebSocket webSocket, String realIP) {
         ClientConnection connection = new ClientConnection(webSocket, realIP);
@@ -27,17 +28,20 @@ public class ConnectionsManager {
     }
 
     public static void disconnect(WebSocket webSocket, Exception e) {
-
         if (e != null) e.printStackTrace(System.out);
 
         ClientConnection connection = getConnection(webSocket);
         if (connection == null) {
-            webSocket.close();
+            if (webSocket.isOpen()) {
+                webSocket.close();
+            }
             return;
         }
         connection.logout();
         connections.remove(webSocket);
-        webSocket.close();
+        if (webSocket.isOpen()) {
+            webSocket.close();
+        }
     }
 
     public static ClientConnection getConnection(WebSocket webSocket) {
@@ -45,17 +49,33 @@ public class ConnectionsManager {
     }
 
     public static void broadcastMembers() {
-        connections.forEach((webSocket, connection) -> {
-            sendActiveMembers(connection);
-        });
+        connections.forEach((webSocket, connection) -> sendActiveMembers(connection));
     }
 
     public static void sendActiveMembers(ClientConnection connection) {
-        List<String> list = new ArrayList<>();
+        List<String> names = new ArrayList<>();
+        List<Map<String, Object>> members = new ArrayList<>();
+        Map<String, ClientConnection> uniqueAuthenticated = new LinkedHashMap<>();
+
         for (ClientConnection c : connections.values()) {
-            list.add(c.getUsername());
+            if (c.isAuthenticated() && c.getDiscordId() != null && c.getUsername() != null) {
+                uniqueAuthenticated.putIfAbsent(c.getDiscordId(), c);
+            }
         }
-        Request request = new Request(RequestType.MEMBERS, Map.of("names", list));
+
+        for (ClientConnection c : uniqueAuthenticated.values()) {
+            names.add(c.getUsername());
+            Map<String, Object> member = new LinkedHashMap<>();
+            member.put("discordId", c.getDiscordId());
+            member.put("username", c.getUsername());
+            member.put("avatar", c.getAvatar());
+            members.add(member);
+        }
+
+        Request request = new Request(
+                RequestType.MEMBERS,
+                Map.of("names", names, "members", members)
+        );
         connection.sendRequest(request);
     }
 
