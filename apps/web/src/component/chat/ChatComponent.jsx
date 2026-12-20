@@ -55,18 +55,18 @@ export default function ChatComponent({ username, onLogout }) {
   return (
     <div className="w-full max-w-4xl flex flex-col gap-3">
       {/* Contenedor Principal */}
-      <div className="rounded-2xl border border-white/10 bg-neutral-900/90 p-4 sm:p-5 flex flex-col gap-3.5 shadow-xl">
+      <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/50 p-4 sm:p-5 flex flex-col gap-3.5">
         {/* Cabecera de Usuario */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <div className="flex items-center justify-between border-b border-zinc-800/80 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-neutral-200">
-              <User className="w-4 h-4 text-cyan-300" />
+            <div className="w-8 h-8 rounded-lg bg-zinc-800/80 border border-zinc-700/60 flex items-center justify-center text-zinc-300">
+              <User className="w-4 h-4" />
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs sm:text-sm text-neutral-400">
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs sm:text-sm text-zinc-400">
                 Conectado como
               </span>
-              <span className="text-xs sm:text-sm font-bold text-cyan-300 tracking-wide">
+              <span className="text-xs sm:text-sm font-semibold text-white">
                 {username}
               </span>
             </div>

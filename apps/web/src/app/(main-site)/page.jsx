@@ -1,23 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import PhotoArticle from "@/component/article/PhotoArticle";
-import AboutMeButton from "@/component/button/AboutMeButton";
 import SubprojectArticle from "@/component/article/SubprojectArticle";
 import PageTitleComponent from "@/component/hero/PageTitleComponent";
 import ArticleAnimation from "@/component/animation/ArticleAnimation";
 import PrimaryButton from "@/component/button/PrimaryButton";
+import TechStackSection from "@/component/stack/TechStackSection";
 import {
   Code2,
   Cpu,
   Zap,
-  Flame,
-  ArrowRight,
-  Sparkles,
   Layers,
+  ArrowRight,
   ExternalLink,
-  MessageSquare,
 } from "lucide-react";
 import { FaDiscord } from "react-icons/fa6";
 
@@ -27,33 +23,25 @@ export default function App() {
       icon: Code2,
       title: "Java & Backend",
       description:
-        "Arquitecturas de alto rendimiento, microservicios, lógica concurrente y plugins.",
-      color: "text-indigo-400",
-      border: "hover:border-indigo-500/30",
+        "Arquitecturas de alto rendimiento, lógica concurrente, servicios y plugins.",
     },
     {
       icon: Cpu,
       title: "Next.js & Frontend",
       description:
-        "Interfaces web reactivas, fluidas y diseñadas al detalle con TailwindCSS.",
-      color: "text-purple-400",
-      border: "hover:border-purple-500/30",
+        "Interfaces reactivas, rápidas y cuidadas con React y Tailwind CSS.",
     },
     {
       icon: Zap,
-      title: "Tiempo Real & WebSockets",
+      title: "Tiempo Real",
       description:
-        "Comunicación bidireccional instantánea y sincronización de datos en vivo.",
-      color: "text-emerald-400",
-      border: "hover:border-emerald-500/30",
+        "Comunicación bidireccional y sincronización de estado en vivo por WebSockets.",
     },
     {
-      icon: Flame,
-      title: "Mentalidad Vibe Coding",
+      icon: Layers,
+      title: "Enfoque Práctico",
       description:
-        "Prototipado ágil, aprendizaje continuo y foco en crear soluciones funcionales.",
-      color: "text-rose-400",
-      border: "hover:border-rose-500/30",
+        "Prototipado ágil, código mantenible y foco en resolver problemas reales.",
     },
   ];
 
@@ -61,26 +49,24 @@ export default function App() {
     <>
       <PageTitleComponent />
 
-      <main className="flex flex-col gap-16 md:gap-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 w-full">
-        {/* Value Pillars Grid */}
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-18 px-4 pb-24 sm:gap-24 sm:px-6 lg:px-8">
+        {/* Core Capabilities */}
         <ArticleAnimation>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-2 sm:mt-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {featurePillars.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
                 <div
                   key={idx}
-                  className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-[transform,border-color,background-color] duration-300 ${pillar.border} hover:bg-white/[0.06] hover:-translate-y-1 hover:shadow-xl`}
+                  className="rounded-xl border border-zinc-800/80 bg-zinc-900/25 p-6 transition-colors duration-200 hover:border-zinc-700/80 hover:bg-zinc-900/45"
                 >
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="p-2 rounded-xl bg-white/[0.05] border border-white/10">
-                      <Icon className={`w-5 h-5 ${pillar.color}`} />
-                    </div>
+                  <div className="mb-4 inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/80 p-2.5 text-zinc-200">
+                    <Icon className="h-6 w-6" />
                   </div>
-                  <h3 className="text-base font-bold font-montserrat text-white group-hover:text-white">
+                  <h2 className="font-montserrat text-base sm:text-lg font-bold text-white">
                     {pillar.title}
-                  </h3>
-                  <p className="text-xs text-gray-400 mt-2 leading-relaxed">
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-300">
                     {pillar.description}
                   </p>
                 </div>
@@ -89,151 +75,127 @@ export default function App() {
           </div>
         </ArticleAnimation>
 
-        {/* Featured Projects Showcase Section */}
-        <div className="flex flex-col gap-8">
+        {/* Tech Stack */}
+        <TechStackSection />
+
+        {/* Featured Projects */}
+        <section className="flex flex-col gap-7">
           <ArticleAnimation>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-4">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-zinc-800/80 pb-4">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold tracking-widest text-emerald-400 mb-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>DESPLIEGUES DESTACADOS</span>
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold font-montserrat text-white tracking-tight">
-                  Proyectos & Mini-Apps
+                <h2 className="font-montserrat text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                  Proyectos destacados
                 </h2>
+                <p className="mt-1 text-sm sm:text-base text-zinc-400">
+                  Herramientas, frameworks y demos interactivas activas.
+                </p>
               </div>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors group"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm sm:text-base font-medium text-zinc-300 transition-colors hover:text-white group"
               >
-                <span>Ver todos los proyectos</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <span>Ver todos</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
           </ArticleAnimation>
 
-          {/* Top Featured Project Card */}
           <SubprojectArticle
             redirect="https://github.com/sergiomb04/LiveState"
             backgroundImgUrl="/img/example/live-state.png"
             title="LiveState Framework"
-            subtitle="Frontend Next.js ⟷ Backend Java"
+            subtitle="Next.js ⟷ Java WebSockets"
             tags={["Java", "Next.js", "WebSockets", "Fullstack"]}
-            description="Framework para crear experiencias interactivas en tiempo real sincronizando Next.js en el frontend con Java en el backend mediante WebSockets."
+            description="Framework para crear experiencias interactivas en tiempo real sincronizando Next.js en el frontend con Java en el backend."
             buttonText="Ver en GitHub"
             secondaryLink="/projects"
-            secondaryText="Ver más proyectos"
-            inProgress={false}
-            glowColor="rgba(16, 185, 129, 0.25)"
+            secondaryText="Más proyectos"
           />
 
-          {/* Quick 2-grid of other live demos */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <SubprojectArticle
+              compact
               redirect="/projects/interactive-chat"
               backgroundImgUrl="/img/example/chat.png"
               title="Chat Interactivo"
-              tags={["WebSockets", "Real-time", "Chat"]}
-              description="Un chat global a tiempo real para hablar con todas las personas conectadas al instante."
-              buttonText="Abrir Chat"
-              inProgress={false}
-              glowColor="rgba(59, 130, 246, 0.2)"
+              tags={["WebSockets", "Tiempo real"]}
+              description="Sala de chat global en tiempo real para conversar al instante con las personas conectadas."
+              buttonText="Abrir chat"
             />
 
             <SubprojectArticle
+              compact
               redirect="https://blog.imsergioh.me/Herramienta-Blog-Gratuita/Introducci%C3%B3n-a-Articles-Web"
               backgroundImgUrl="/img/example/blog.png"
               title="Blog de Artículos"
-              tags={["Markdown", "Articles", "Vibe Coding"]}
-              description="Herramienta vibe-codeada para alojar y visualizar documentos técnicos en Markdown."
-              buttonText="Leer Artículos"
-              inProgress={false}
-              glowColor="rgba(244, 63, 94, 0.2)"
+              tags={["Markdown", "Documentación"]}
+              description="Plataforma ligera para alojar y leer documentación técnica y notas en formato Markdown."
+              buttonText="Leer artículos"
             />
           </div>
-        </div>
+        </section>
 
-        {/* Story & Experience Articles */}
-        <div className="flex flex-col gap-12">
+        {/* Editorial Story */}
+        <section className="flex flex-col gap-16 border-t border-zinc-900 pt-14">
           <PhotoArticle
-            badge="💻 TRAYECTORIA • +8 AÑOS"
-            title="Desarrollador Experimentado"
-            subtitle="De la curiosidad con Minecraft al dominio de arquitecturas modernas"
-            description="Desde que me entró la curiosidad de cómo funcionaban los servidores de Minecraft y sus famosos plugins he ido expandiendo mi conocimiento. Domino Java a nivel avanzado y actualmente me enfoco en construir aplicaciones web de alto rendimiento y explorar nuevas tecnologías."
+            badge="Trayectoria • +8 años"
+            title="De servidores de Minecraft a arquitecturas web modernas"
+            description="Empecé por curiosidad investigando cómo funcionaban los servidores y plugins de Minecraft. Desde entonces me he especializado en Java a nivel avanzado y en el desarrollo de aplicaciones web rápidas y escalables."
             highlights={[
-              "Especialista en lógica concurrente y backend Java de alto rendimiento",
-              "Desarrollo frontend reactivo con Next.js y ecosistema moderno",
+              "Backend en Java, concurrencia y sistemas distribuidos",
+              "Aplicaciones web modernas con React y Next.js",
               "Integración de WebSockets, APIs REST y bases de datos NoSQL",
             ]}
             imgSrc="/img/code.jpg"
-            imgAlt="Código y Desarrollo"
-            imgWidth={720}
-            imgHeight={1280}
-            glowColor="rgba(99, 102, 241, 0.25)"
+            imgAlt="Entorno de desarrollo"
           />
 
           <PhotoArticle
-            imgToRight={true}
-            badge="👋 QUIÉN SOY"
-            title="Conóceme Más"
-            subtitle="Sergio • 22 Años • Residiendo en Suiza 🇨🇭"
-            description="Soy Sergio, tengo 22 años, soy español y resido en Suiza desde hace más de 13 años. Me apasiona resolver retos lógicos, crear herramientas prácticas y compartir lo que aprendo con la comunidad."
+            imgToRight
+            badge="Perfil • Suiza"
+            title="Sergio, 22 años"
+            description="Español residiendo en Suiza desde hace más de 13 años. Disfruto resolviendo retos lógicos, creando herramientas prácticas y compartiendo aprendizajes con la comunidad."
             highlights={[
-              "Mentalidad 100% autodidacta y enfocada en soluciones reales",
-              "Creación de contenido y tutoriales en el canal SergiohDev",
-              "Gamer aficionado a Minecraft, GTA y juegos de estrategia",
+              "Aprendizaje autodidacta orientado a soluciones reales",
+              "Divulgación técnica en el canal SergiohDev",
             ]}
             imgSrc="/img/yo.png"
             imgAlt="Sergio"
-            imgWidth={500}
-            imgHeight={500}
-            glowColor="rgba(217, 70, 239, 0.25)"
           >
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-zinc-200 transition-colors hover:text-white group"
+            >
+              <span>Más sobre mi trayectoria</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
           </PhotoArticle>
-        </div>
+        </section>
 
-        {/* Community & Discord CTA */}
+        {/* Minimal Contact / Discord CTA */}
         <ArticleAnimation>
-          <div className="relative overflow-hidden rounded-3xl border border-indigo-500/30 bg-linear-to-br from-indigo-950/35 via-purple-950/25 to-[#07090d] p-8 sm:p-12 text-center flex flex-col items-center gap-6 shadow-2xl">
-            <div className="p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
-              <FaDiscord className="w-8 h-8" />
-            </div>
-
-            <div className="max-w-2xl space-y-2">
-              <h2 className="text-2xl sm:text-4xl font-black font-montserrat text-white tracking-tight">
+          <section className="flex flex-col items-start justify-between gap-6 rounded-xl border border-zinc-800/80 bg-zinc-900/30 p-7 sm:flex-row sm:items-center sm:p-9">
+            <div className="space-y-1.5">
+              <h2 className="font-montserrat text-xl sm:text-2xl font-bold tracking-tight text-white">
                 ¿Tienes una idea o quieres charlar?
               </h2>
-              <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
-                Únete a la comunidad en Discord para debatir de código, sugerir
-                nuevas mini-apps o seguir los próximos lanzamientos.
+              <p className="text-sm sm:text-base text-zinc-300">
+                Pásate por Discord para hablar de código, compartir ideas o
+                seguir nuevos proyectos.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <Link
-                href="https://discord.gg/B6nxVFaZuq"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <PrimaryButton className="inline-flex items-center gap-2 px-7 py-3 font-semibold text-sm shadow-xl shadow-indigo-500/20">
-                  <FaDiscord className="w-4 h-4" />
-                  <span>Unirse a Discord</span>
-                  <ExternalLink className="w-4 h-4 opacity-70" />
-                </PrimaryButton>
-              </Link>
-
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 bg-white/[0.05] hover:bg-white/[0.12] text-sm font-medium text-white transition-all"
-              >
-                <Layers className="w-4 h-4 text-emerald-400" />
-                <span>Explorar proyectos</span>
-              </Link>
-            </div>
-          </div>
+            <PrimaryButton
+              href="https://discord.gg/B6nxVFaZuq"
+              className="shrink-0"
+            >
+              <FaDiscord className="h-5 w-5" />
+              <span>Unirse a Discord</span>
+              <ExternalLink className="h-4 w-4 opacity-70" />
+            </PrimaryButton>
+          </section>
         </ArticleAnimation>
-      </main>
+      </div>
     </>
   );
 }
-

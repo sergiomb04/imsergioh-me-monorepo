@@ -1,68 +1,44 @@
 "use client";
 
-import Link from "next/link";
-import GlobalHeroComponent, {
-  HeroHighlight,
-} from "@/component/hero/GlobalHeroComponent";
+import GlobalHeroComponent from "@/component/hero/GlobalHeroComponent";
 import PrimaryButton from "@/component/button/PrimaryButton";
-import { Rocket, User, Sparkles } from "lucide-react";
-import { FaDiscord } from "react-icons/fa6";
+import { ArrowRight } from "lucide-react";
+import { FaGithub } from "react-icons/fa6";
 
 export default function PageTitleComponent() {
   return (
-    <div className="relative">
-      <GlobalHeroComponent
-        variant="home"
-        gradient="home"
-        title={
-          <div className="flex flex-col items-center gap-4 sm:gap-6 mb-2 sm:mb-4">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-xs sm:text-sm font-semibold uppercase tracking-wider shadow-lg shadow-purple-500/10">
-              <Sparkles className="w-4 h-4 text-purple-400" />
-              <span>Laboratorio & Portafolio Creativo</span>
-            </div>
-            <span className="leading-tight">
-              ¡BIENVENIDO A <HeroHighlight>SERGIOHUB</HeroHighlight>!
-            </span>
-          </div>
-        }
-        subtitle={
-          <div className="space-y-8 max-w-3xl mx-auto pt-2">
-            <p className="text-gray-200 text-base sm:text-lg md:text-xl font-normal leading-relaxed">
-              Explora artefactos interactivos, arquitecturas en tiempo real y
-              soluciones de software creadas con pasión por el código. 🚀
-            </p>
+    <GlobalHeroComponent
+      variant="home"
+      gradient="home"
+      eyebrow="SergioHub — Portafolio & Laboratorio"
+      title="Desarrollo backend en Java, aplicaciones web y sistemas en tiempo real."
+      subtitle="Espacio personal donde comparto herramientas, experimentos interactivos y arquitecturas creadas con Java, Next.js y WebSockets."
+      actions={
+        <div className="flex flex-wrap items-center gap-3.5">
+          <PrimaryButton href="/projects" className="px-5 py-2.5 text-sm sm:text-base">
+            <span>Explorar proyectos</span>
+            <ArrowRight className="h-4 w-4" />
+          </PrimaryButton>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-              <PrimaryButton
-                href="/projects"
-                className="inline-flex items-center gap-2 px-7 py-3 font-semibold text-sm shadow-xl shadow-purple-500/10 hover:scale-105 transition-all"
-              >
-                <Rocket className="w-4 h-4" />
-                <span>Explorar Proyectos</span>
-              </PrimaryButton>
+          <PrimaryButton
+            href="/about"
+            variant="secondary"
+            className="px-5 py-2.5 text-sm sm:text-base"
+          >
+            <span>Sobre mí</span>
+          </PrimaryButton>
 
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 bg-white/[0.06] hover:bg-white/[0.12] text-sm font-medium text-white transition-transform hover:scale-105"
-              >
-                <User className="w-4 h-4 text-purple-300" />
-                <span>Sobre Mí</span>
-              </Link>
-
-              <Link
-                href="https://discord.gg/B6nxVFaZuq"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-indigo-500/30 bg-indigo-500/15 hover:bg-indigo-500/25 text-sm font-medium text-indigo-300 transition-transform hover:scale-105"
-              >
-                <FaDiscord className="w-4 h-4" />
-                <span>Discord</span>
-              </Link>
-            </div>
-          </div>
-        }
-      />
-    </div>
+          <a
+            href="https://github.com/sergiomb04"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-sm sm:text-base font-medium text-zinc-300 transition-colors hover:text-white"
+          >
+            <FaGithub className="h-5 w-5" />
+            <span>GitHub</span>
+          </a>
+        </div>
+      }
+    />
   );
 }
-

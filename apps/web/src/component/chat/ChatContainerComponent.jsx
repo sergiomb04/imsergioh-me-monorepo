@@ -40,8 +40,8 @@ export default function ChatContainerComponent() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center p-12 gap-3">
-        <Loader2 className="w-8 h-8 text-cyan-400 animate-spin" />
-        <span className="text-xs text-gray-400 font-mono">Iniciando entorno de chat...</span>
+        <Loader2 className="w-6 h-6 text-zinc-400 animate-spin" />
+        <span className="text-xs text-zinc-500 font-mono">Iniciando sala de chat...</span>
       </div>
     );
   }
