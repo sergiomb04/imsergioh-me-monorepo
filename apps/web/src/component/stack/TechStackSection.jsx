@@ -364,7 +364,7 @@ function TechIconLink({ item, isPrimary }) {
         <Icon className={isPrimary ? "h-5 w-5" : "h-[18px] w-[18px]"} />
         <ArrowUpRight
           aria-hidden="true"
-          className="absolute right-0.5 top-0.5 h-2.5 w-2.5 text-zinc-400 opacity-40 transition-opacity duration-150 group-hover/tech:text-white group-hover/tech:opacity-100"
+          className="absolute right-0.5 top-0.5 h-2.5 w-2.5 text-zinc-300 opacity-0 transition-opacity duration-150 group-hover/tech:text-white group-hover/tech:opacity-100 group-focus-within/tech:opacity-100"
         />
       </a>
 
