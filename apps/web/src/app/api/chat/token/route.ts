@@ -5,6 +5,7 @@ import {
   verifyDiscordSessionToken,
 } from "@/lib/discordAuth";
 import { createChatAuthToken } from "@/lib/chatAuthToken";
+import { getDiscordGuildMemberStatus } from "@/lib/discord-guild";
 
 export async function GET() {
   const cookieStore = await cookies();
@@ -22,9 +23,10 @@ export async function GET() {
   }
 
   try {
-    const { token, expiresAt } = createChatAuthToken(user);
+    const { isAdmin } = await getDiscordGuildMemberStatus(user.discord_id);
+    const { token, expiresAt } = createChatAuthToken(user, isAdmin);
     return NextResponse.json(
-      { token, expiresAt },
+      { token, expiresAt, isAdmin },
       {
         headers: { "Cache-Control": "no-store" },
       }

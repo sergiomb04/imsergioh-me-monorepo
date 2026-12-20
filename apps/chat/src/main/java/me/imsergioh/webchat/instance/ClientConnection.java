@@ -22,12 +22,14 @@ public class ClientConnection {
     private String discordId;
     private String username;
     private String avatar;
+    private boolean admin;
     private long tokenExpiresAt;
 
     public ClientConnection(WebSocket connection, String realIP) {
         this.connection = connection;
         this.ip = realIP;
         this.authenticated = false;
+        this.admin = false;
     }
 
     public void postLogin() {
@@ -40,6 +42,7 @@ public class ClientConnection {
         this.discordId = user.discordId();
         this.username = user.username();
         this.avatar = user.avatar();
+        this.admin = user.isAdmin();
         this.tokenExpiresAt = user.expiresAt();
     }
 
@@ -49,6 +52,7 @@ public class ClientConnection {
         }
         if (Instant.now().getEpochSecond() >= tokenExpiresAt) {
             this.authenticated = false;
+            this.admin = false;
             return false;
         }
         return true;
@@ -86,6 +90,10 @@ public class ClientConnection {
 
     public String getAvatar() {
         return avatar;
+    }
+
+    public boolean isAdmin() {
+        return admin;
     }
 
     public String getIp() {
