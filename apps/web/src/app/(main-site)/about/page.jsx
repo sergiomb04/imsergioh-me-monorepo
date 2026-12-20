@@ -117,10 +117,7 @@ export default function AboutMePage() {
         </ArticleAnimation>
 
         {/* Tech Stack */}
-        <TechStackSection
-          title="Tecnologías & Herramientas"
-          subtitle="Mi stack principal junto con las tecnologías, bases de datos e infraestructura que utilizo."
-        />
+        <TechStackSection title="Tecnologías & Herramientas" />
 
         {/* Editorial Timeline */}
         <div className="relative border-l border-zinc-800/80 pl-6 sm:pl-10 space-y-18">
