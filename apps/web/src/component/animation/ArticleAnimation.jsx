@@ -26,9 +26,9 @@ export default function ArticleAnimation({ children }) {
     return (
         <div 
             ref={ref}
-            className={`transition-all duration-700 ${
+            className={`transition-[opacity,transform] duration-700 ${
                 isVisible 
-                    ? "opacity-100 translate-y-0 animate-fadeUp" 
+                    ? "opacity-100 translate-y-0" 
                     : "opacity-0 translate-y-4"
             }`}
         >

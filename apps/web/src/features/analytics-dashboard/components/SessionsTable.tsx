@@ -10,7 +10,7 @@ import styles from "@/features/analytics-dashboard/AnalyticsDashboard.module.css
 import { sendAction, useRealtimeState } from "@/lib/livestate/src/realtime";
 import { Trash, Layers, ChevronLeft, ChevronRight } from "lucide-react";
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
 const EventsModal = dynamic(
@@ -100,6 +100,7 @@ export function SessionsTable({
   );
 
   const events = selectedSession?.eventsDetail || [];
+  const handleCloseModal = useCallback(() => setOpen(false), []);
 
   const [prevPropPage, setPrevPropPage] = useState<number | undefined>(page);
   if (page !== undefined && page !== prevPropPage) {
@@ -280,7 +281,7 @@ export function SessionsTable({
           session={selectedSession}
           events={events}
           formatTimestamp={formatTimestamp}
-          onClose={() => setOpen(false)}
+          onClose={handleCloseModal}
         />
       )}
     </>

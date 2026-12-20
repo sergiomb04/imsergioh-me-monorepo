@@ -62,7 +62,7 @@ export default function FooterComponent() {
     const year = new Date().getFullYear();
 
     return (
-        <footer className="relative w-full border-t border-zinc-800/80 bg-zinc-950/90 text-zinc-300 font-sans backdrop-blur-sm">
+        <footer className="relative w-full border-t border-zinc-800/80 bg-zinc-950 text-zinc-300 font-sans">
             <div className="mx-auto w-full max-w-7xl px-6 py-8 md:py-10">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
                     

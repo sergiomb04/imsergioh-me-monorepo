@@ -34,7 +34,7 @@ export default function NavbarComponent() {
   ];
 
   return (
-    <nav className="w-full sticky top-0 z-50 bg-zinc-950/70 backdrop-blur-md border-b border-zinc-700/70 font-montserrat">
+    <nav className="w-full sticky top-0 z-50 bg-zinc-950/95 border-b border-zinc-800/80 font-montserrat">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
         {/* LOGO + TYPEWRITER BRAND */}
         <Link href="/" className="flex items-center gap-3 group" scroll>
@@ -97,7 +97,7 @@ export default function NavbarComponent() {
 
       {/* MENÚ DESPLEGABLE MÓVIL (EXCLUYENDO CONTACTO QUE YA ESTÁ ARRIBA) */}
       {isOpen && (
-        <div className="md:hidden border-t border-zinc-800/80 bg-zinc-950/95 backdrop-blur-xl px-4 py-3 space-y-2 shadow-2xl transition-all">
+        <div className="md:hidden border-t border-zinc-800/80 bg-zinc-950 px-4 py-3 space-y-2 shadow-2xl">
           {navLinks.map((link) => {
             const isActive =
               link.href === "/"

@@ -4,7 +4,6 @@ import { useEffect, useMemo, useReducer, useRef } from "react";
 import styles from "@/features/analytics-dashboard/AnalyticsDashboard.module.css";
 import { sendAction, useRealtimeState } from "@/lib/livestate/src/realtime";
 import type {
-  AdminAnalyticsDelta,
   AdminAnalyticsFullSnapshot,
   AdminConnectionStatus,
   AdminDeniedPayload,
@@ -24,7 +23,6 @@ import { Activity, Users, Globe, Compass, Radio } from "lucide-react";
 
 interface DashboardState {
   fullSnapshot: AdminAnalyticsFullSnapshot | null;
-  lastDelta: AdminAnalyticsDelta | null;
   connectionStatus: AdminConnectionStatus;
   adminReady: boolean;
   adminDeniedReason: string | null;
@@ -36,12 +34,10 @@ type DashboardAction =
   | { type: "connection"; status: AdminConnectionStatus }
   | { type: "admin_ready"; payload: AdminReadyPayload }
   | { type: "admin_denied"; payload: AdminDeniedPayload }
-  | { type: "snapshot"; payload: AdminAnalyticsFullSnapshot }
-  | { type: "delta"; payload: AdminAnalyticsDelta };
+  | { type: "snapshot"; payload: AdminAnalyticsFullSnapshot };
 
 const initialState: DashboardState = {
   fullSnapshot: null,
-  lastDelta: null,
   connectionStatus: "idle",
   adminReady: false,
   adminDeniedReason: null,
@@ -79,11 +75,6 @@ function dashboardReducer(
         fullSnapshot: action.payload,
         lastSyncAt: action.payload.generatedAt,
       };
-    case "delta":
-      return {
-        ...state,
-        lastDelta: action.payload,
-      };
     default:
       return state;
   }
@@ -114,7 +105,6 @@ export function AnalyticsDashboard({
     null,
     adminToken,
   );
-  const [deltaPayload] = useRealtimeState("delta", null, adminToken);
 
   useEffect(() => {
     if (!adminToken) {
@@ -186,17 +176,6 @@ export function AnalyticsDashboard({
       payload: snapshotPayload as AdminAnalyticsFullSnapshot,
     });
   }, [snapshotPayload]);
-
-  useEffect(() => {
-    if (!deltaPayload) {
-      return;
-    }
-
-    dispatch({
-      type: "delta",
-      payload: deltaPayload as AdminAnalyticsDelta,
-    });
-  }, [deltaPayload]);
 
   const view = useMemo(() => {
     if (!state.fullSnapshot) {
@@ -297,7 +276,7 @@ export function AnalyticsDashboard({
         {/* Top Páginas & Geografía Grid (Side-by-side) */}
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Top Páginas */}
-          <article className="rounded-3xl border border-zinc-800/90 bg-zinc-950/70 p-6 backdrop-blur-xl shadow-xl flex flex-col justify-between">
+          <article className="rounded-3xl border border-zinc-800/90 bg-zinc-950/90 p-6 shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2.5 mb-1">
                 <Compass className="h-4 w-4 text-cyan-400" />
@@ -320,7 +299,7 @@ export function AnalyticsDashboard({
           </article>
 
           {/* Geografía */}
-          <article className="rounded-3xl border border-zinc-800/90 bg-zinc-950/70 p-6 backdrop-blur-xl shadow-xl flex flex-col justify-between">
+          <article className="rounded-3xl border border-zinc-800/90 bg-zinc-950/90 p-6 shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2.5 mb-1">
                 <Globe className="h-4 w-4 text-emerald-400" />
@@ -344,7 +323,7 @@ export function AnalyticsDashboard({
         </div>
 
         {/* Sesiones Table Panel */}
-        <section className="rounded-3xl border border-zinc-800/90 bg-zinc-950/70 p-6 sm:p-7 backdrop-blur-xl shadow-xl">
+        <section className="rounded-3xl border border-zinc-800/90 bg-zinc-950/90 p-6 sm:p-7 shadow-xl">
           <div className="mb-5">
             <h2 className="font-montserrat text-lg font-bold text-white">
               Registro de Sesiones

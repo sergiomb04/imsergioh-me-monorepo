@@ -252,17 +252,19 @@ export function formatDuration(totalSeconds: number): string {
   return `${remainingSeconds}s`;
 }
 
+const SESSION_TIMESTAMP_FORMATTER = new Intl.DateTimeFormat("es-ES", {
+  day: "2-digit",
+  month: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
 export function formatTimestamp(epochSeconds: number | null): string {
   if (!epochSeconds) {
     return "-";
   }
 
-  return new Date(epochSeconds * 1000).toLocaleString("es-ES", {
-    day: "2-digit",
-    month: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  return SESSION_TIMESTAMP_FORMATTER.format(new Date(epochSeconds * 1000));
 }
 
 export function maskIp(ip: string): string {

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react";
 import { useRealtimeState } from "@/lib/livestate/src/realtime";
 
 function getBaseApiUrl() {
@@ -101,17 +101,20 @@ export function AvailabilityProvider({ children }) {
     [updating, setRealtimeVal]
   );
 
+  const contextValue = useMemo(
+    () => ({
+      available,
+      loading,
+      updating,
+      errorMsg,
+      toggleAvailability,
+      refreshAvailability,
+    }),
+    [available, loading, updating, errorMsg, toggleAvailability, refreshAvailability]
+  );
+
   return (
-    <AvailabilityContext.Provider
-      value={{
-        available,
-        loading,
-        updating,
-        errorMsg,
-        toggleAvailability,
-        refreshAvailability,
-      }}
-    >
+    <AvailabilityContext.Provider value={contextValue}>
       {children}
     </AvailabilityContext.Provider>
   );

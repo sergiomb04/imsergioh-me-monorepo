@@ -163,7 +163,7 @@ export default function AboutMePage() {
               return (
                 <div
                   key={idx}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-5 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.06] hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/5"
+                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-[transform,border-color,background-color] duration-300 hover:border-white/20 hover:bg-white/[0.06] hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/5"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-gray-400">{stat.label}</span>
@@ -198,10 +198,12 @@ export default function AboutMePage() {
 
                     {/* Content Card */}
                     <div className="w-full lg:w-[calc(50%-2.5rem)]">
-                      <div className="group relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/[0.06] via-white/[0.02] to-transparent backdrop-blur-xl p-6 sm:p-8 transition-all duration-300 hover:border-white/25 hover:shadow-2xl hover:-translate-y-1">
+                      <div className="group relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/[0.06] via-white/[0.02] to-[#07090d] p-6 sm:p-8 transition-[transform,border-color] duration-300 hover:border-white/25 hover:shadow-2xl hover:-translate-y-1">
                         <div
-                          className="absolute top-0 right-0 -mr-16 -mt-16 w-48 h-48 rounded-full blur-3xl opacity-30 pointer-events-none"
-                          style={{ backgroundColor: item.glowColor }}
+                          className="absolute top-0 right-0 -mr-24 -mt-24 w-80 h-80 rounded-full opacity-50 pointer-events-none"
+                          style={{
+                            background: `radial-gradient(circle, ${item.glowColor} 0%, transparent 70%)`,
+                          }}
                         />
 
                         {/* Header Chip */}
@@ -254,10 +256,10 @@ export default function AboutMePage() {
                           />
                           <div className="absolute inset-0 bg-linear-to-t from-[#07090d]/90 via-[#07090d]/30 to-transparent" />
                           <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                            <span className="text-xs font-semibold text-white bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
+                            <span className="text-xs font-semibold text-white bg-black/80 px-3 py-1.5 rounded-xl border border-white/10">
                               {item.imgAlt}
                             </span>
-                            <div className="p-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/10 text-white group-hover:bg-indigo-500 group-hover:text-white transition-colors">
+                            <div className="p-2 rounded-xl bg-zinc-900/85 border border-white/10 text-white group-hover:bg-indigo-500 group-hover:text-white transition-colors">
                               <ArrowUpRight className="w-4 h-4" />
                             </div>
                           </div>
@@ -272,7 +274,7 @@ export default function AboutMePage() {
                           />
                           <div className="absolute inset-0 bg-linear-to-t from-[#07090d]/90 via-[#07090d]/30 to-transparent" />
                           <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                            <span className="text-xs font-semibold text-white bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
+                            <span className="text-xs font-semibold text-white bg-black/80 px-3 py-1.5 rounded-xl border border-white/10">
                               {item.imgAlt}
                             </span>
                           </div>
@@ -289,7 +291,7 @@ export default function AboutMePage() {
 
         {/* Finale Milestone / Cosmic Discord CTA */}
         <ArticleAnimation>
-          <div className="relative overflow-hidden rounded-3xl border border-rose-500/30 bg-linear-to-br from-rose-950/30 via-purple-950/30 to-[#07090d] backdrop-blur-xl p-8 sm:p-12 text-center flex flex-col items-center gap-6 shadow-2xl hover:border-rose-400/50 transition-all">
+          <div className="relative overflow-hidden rounded-3xl border border-rose-500/30 bg-linear-to-br from-rose-950/35 via-purple-950/35 to-[#07090d] p-8 sm:p-12 text-center flex flex-col items-center gap-6 shadow-2xl hover:border-rose-400/50 transition-colors">
             <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-2 border-rose-400/30 shadow-2xl">
               <Image src="/img/about/space.png" alt="Fin de la presentación" fill className="object-cover" />
             </div>

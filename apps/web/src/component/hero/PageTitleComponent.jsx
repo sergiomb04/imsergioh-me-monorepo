@@ -16,8 +16,8 @@ export default function PageTitleComponent() {
         gradient="home"
         title={
           <div className="flex flex-col items-center gap-4 sm:gap-6 mb-2 sm:mb-4">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 backdrop-blur-md text-purple-300 text-xs sm:text-sm font-semibold uppercase tracking-wider shadow-lg shadow-purple-500/10 animate-fade-in">
-              <Sparkles className="w-4 h-4 text-purple-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-xs sm:text-sm font-semibold uppercase tracking-wider shadow-lg shadow-purple-500/10">
+              <Sparkles className="w-4 h-4 text-purple-400" />
               <span>Laboratorio & Portafolio Creativo</span>
             </div>
             <span className="leading-tight">
@@ -43,7 +43,7 @@ export default function PageTitleComponent() {
 
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 bg-white/[0.05] hover:bg-white/[0.12] backdrop-blur-md text-sm font-medium text-white transition-all hover:scale-105"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 bg-white/[0.06] hover:bg-white/[0.12] text-sm font-medium text-white transition-transform hover:scale-105"
               >
                 <User className="w-4 h-4 text-purple-300" />
                 <span>Sobre Mí</span>
@@ -53,7 +53,7 @@ export default function PageTitleComponent() {
                 href="https://discord.gg/B6nxVFaZuq"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 backdrop-blur-md text-sm font-medium text-indigo-300 transition-all hover:scale-105"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-indigo-500/30 bg-indigo-500/15 hover:bg-indigo-500/25 text-sm font-medium text-indigo-300 transition-transform hover:scale-105"
               >
                 <FaDiscord className="w-4 h-4" />
                 <span>Discord</span>

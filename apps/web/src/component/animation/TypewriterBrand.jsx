@@ -37,14 +37,17 @@ export default function TypewriterBrand() {
     }, [currentText, isDeleting, speed]);
 
     return (
-        <div className="text-white font-extrabold text-lg tracking-wider hidden sm:flex items-center">
+        <div
+            className="text-white font-extrabold text-lg tracking-wider hidden sm:flex items-center min-w-[11.5rem]"
+            style={{ contain: "layout paint" }}
+        >
             <span>{currentText}</span>
             {/* Puntero parpadeante estilo consola */}
             <span className="inline-block w-2.5 h-5 bg-white ml-1 animate-[flicker_1s_steps(2,start)_infinite]" />
             
             <style jsx global>{`
                 @keyframes flicker {
-                    to { visibility: hidden; }
+                    to { opacity: 0; }
                 }
             `}</style>
         </div>
