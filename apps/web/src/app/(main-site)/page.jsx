@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import PhotoArticle from "@/component/article/PhotoArticle";
-import AboutMeButton from "@/component/button/AboutMeButton";
 import SubprojectArticle from "@/component/article/SubprojectArticle";
 import PageTitleComponent from "@/component/hero/PageTitleComponent";
 import ArticleAnimation from "@/component/animation/ArticleAnimation";

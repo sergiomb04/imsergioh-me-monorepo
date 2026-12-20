@@ -1,9 +1,7 @@
 export default function ProjectInProgress() {
-    return (
-        <>
-            <span className={`relative z-10 text-white bg-red-600 py-2 px-4 rounded-full`}>
-                PRÓXIMAMENTE
-            </span>
-        </>
-    )
+  return (
+    <span className="inline-flex items-center rounded-md border border-zinc-800 bg-zinc-900/60 px-3 py-1.5 text-xs font-medium text-zinc-400">
+      Próximamente
+    </span>
+  );
 }
