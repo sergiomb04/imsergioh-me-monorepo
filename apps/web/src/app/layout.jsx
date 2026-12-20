@@ -1,11 +1,12 @@
-import { Geist, Geist_Mono, Montserrat } from "next/font/google";
+import { Geist_Mono, Montserrat, Roboto } from "next/font/google";
 import "@/app/globals.css";
 import AppClientShell from "@/component/AppClientShell";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const roboto = Roboto({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "700"],
+  variable: "--font-roboto",
 });
 
 const geistMono = Geist_Mono({
@@ -65,7 +66,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} font-sans antialiased`}
+        className={`${roboto.variable} ${geistMono.variable} ${montserrat.variable} font-sans antialiased`}
       >
         <AppClientShell>{children}</AppClientShell>
       </body>

@@ -16,7 +16,7 @@ export default function PhotoArticle({
   return (
     <ArticleAnimation>
       <section
-        className={`flex flex-col items-start gap-7 md:flex-row md:items-center md:gap-10 ${
+        className={`flex flex-col items-start gap-8 md:flex-row md:items-center md:gap-12 ${
           imgToRight ? "md:flex-row-reverse" : ""
         } ${className}`}
       >
@@ -34,32 +34,34 @@ export default function PhotoArticle({
         </div>
 
         {/* Editorial Copy */}
-        <div className="w-full md:w-7/12 space-y-3">
+        <div className="w-full md:w-7/12 space-y-3.5">
           {badge && (
-            <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
+            <p className="font-mono text-xs sm:text-sm uppercase tracking-wider text-zinc-400">
               {badge}
             </p>
           )}
 
-          <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
+          <div className="space-y-1.5">
+            <h2 className="font-montserrat text-2xl sm:text-3xl font-bold tracking-tight text-white">
               {title}
             </h2>
-            {subtitle && <p className="text-sm text-zinc-400">{subtitle}</p>}
+            {subtitle && (
+              <p className="text-base font-medium text-zinc-300">{subtitle}</p>
+            )}
           </div>
 
-          <p className="text-sm sm:text-base leading-relaxed text-zinc-400">
+          <p className="text-base sm:text-[17px] leading-relaxed text-zinc-300">
             {description}
           </p>
 
           {highlights.length > 0 && (
-            <ul className="space-y-1.5 pt-2">
+            <ul className="space-y-2 pt-2">
               {highlights.map((item, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-2.5 text-sm text-zinc-400"
+                  className="flex items-start gap-3 text-sm sm:text-base text-zinc-300"
                 >
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-500" />
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" />
                   <span>{item}</span>
                 </li>
               ))}

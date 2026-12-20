@@ -90,30 +90,30 @@ export default function FooterComponent() {
 
   return (
     <footer className="relative z-10 w-full border-t border-zinc-900 bg-[#07090d]/95 text-zinc-400">
-      <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Brand & Status */}
-          <div className="lg:col-span-5 flex flex-col gap-3">
-            <div className="flex items-center gap-2.5">
+          <div className="lg:col-span-5 flex flex-col gap-3.5">
+            <div className="flex items-center gap-3">
               <Image
                 src="/img/better_logo.png"
                 alt="SergioHub"
-                width={28}
-                height={28}
+                width={38}
+                height={38}
                 className="rounded-md"
               />
-              <span className="text-sm font-semibold tracking-tight text-white">
+              <span className="font-montserrat text-lg font-bold tracking-tight text-white">
                 SergioHub
               </span>
-              <AvailabilityBadge />
+              <AvailabilityBadge size="md" />
             </div>
 
-            <p className="max-w-xs text-xs leading-relaxed text-zinc-500">
+            <p className="max-w-sm text-sm leading-relaxed text-zinc-400">
               Desarrollo backend en Java, aplicaciones web con Next.js y
               sistemas en tiempo real.
             </p>
 
-            <div className="flex items-center gap-1.5 pt-1">
+            <div className="flex items-center gap-2 pt-1">
               {socialLinks.map(({ label, href, icon: Icon }) => (
                 <a
                   key={label}
@@ -121,9 +121,9 @@ export default function FooterComponent() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-800/80 bg-zinc-900/40 text-zinc-400 transition-colors hover:border-zinc-700 hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800/80 bg-zinc-900/40 text-zinc-400 transition-colors hover:border-zinc-700 hover:text-white"
                 >
-                  <Icon size={14} />
+                  <Icon size={17} />
                 </a>
               ))}
             </div>
@@ -132,11 +132,11 @@ export default function FooterComponent() {
           {/* Link Columns */}
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-6">
             {linkSections.map((section) => (
-              <div key={section.title} className="flex flex-col gap-2">
-                <h3 className="text-xs font-medium text-zinc-200">
+              <div key={section.title} className="flex flex-col gap-2.5">
+                <h3 className="font-montserrat text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-200">
                   {section.title}
                 </h3>
-                <ul className="flex flex-col gap-1.5 text-xs">
+                <ul className="flex flex-col gap-2 text-sm">
                   {section.items.map((item) => {
                     if (item.muted) {
                       return (
@@ -151,7 +151,7 @@ export default function FooterComponent() {
                         <li key={item.label}>
                           <Link
                             href={item.href}
-                            className="text-zinc-500 transition-colors hover:text-zinc-200"
+                            className="text-zinc-400 transition-colors hover:text-white"
                           >
                             {item.label}
                           </Link>
@@ -165,7 +165,7 @@ export default function FooterComponent() {
                           href={item.href}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-zinc-500 transition-colors hover:text-zinc-200"
+                          className="text-zinc-400 transition-colors hover:text-white"
                         >
                           {item.label}
                         </a>
@@ -179,7 +179,7 @@ export default function FooterComponent() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-zinc-900 pt-5 text-xs text-zinc-600">
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-zinc-900 pt-6 text-xs sm:text-sm text-zinc-500">
           <p>© {year} Sergio (ImSergioh)</p>
           <p>Next.js &bull; Tailwind CSS</p>
         </div>

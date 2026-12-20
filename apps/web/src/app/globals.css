@@ -1,9 +1,18 @@
 @import "tailwindcss";
 
 @theme inline {
-    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-sans: var(--font-roboto), ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
     --font-montserrat: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+    }
 }
 
 :root {
@@ -27,7 +36,7 @@ body {
     overflow-x: hidden;
     background-color: #07090d;
     color: #f4f4f5;
-    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
 }
 
 a,

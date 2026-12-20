@@ -38,7 +38,7 @@ export default function ProjectCard({
             className={`relative shrink-0 overflow-hidden bg-zinc-950 ${
               compact
                 ? "aspect-[16/9] w-full border-b border-zinc-800/70"
-                : "aspect-[16/10] w-full border-b border-zinc-800/70 md:aspect-auto md:w-64 lg:w-72 md:border-b-0 md:border-r"
+                : "aspect-[16/10] w-full border-b border-zinc-800/70 md:aspect-auto md:w-72 lg:w-80 md:border-b-0 md:border-r"
             }`}
           >
             <Image
@@ -48,7 +48,7 @@ export default function ProjectCard({
               sizes={
                 compact
                   ? "(max-width: 768px) 100vw, 50vw"
-                  : "(max-width: 768px) 100vw, 320px"
+                  : "(max-width: 768px) 100vw, 340px"
               }
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
               priority={false}
@@ -57,27 +57,27 @@ export default function ProjectCard({
         )}
 
         {/* Content */}
-        <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-          <div className="space-y-2.5">
+        <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+          <div className="space-y-3">
             <div className="space-y-1">
-              <h3 className="text-lg font-semibold tracking-tight text-white">
+              <h3 className="font-montserrat text-xl sm:text-2xl font-bold tracking-tight text-white">
                 {title}
               </h3>
               {subtitle && (
-                <p className="font-mono text-xs text-zinc-500">{subtitle}</p>
+                <p className="text-sm font-medium text-zinc-400">{subtitle}</p>
               )}
             </div>
 
-            <p className="text-sm leading-relaxed text-zinc-400">
+            <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
               {description}
             </p>
 
             {tags.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <div className="flex flex-wrap items-center gap-2 pt-1">
                 {tags.map((tag, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center rounded-md border border-zinc-800/80 bg-zinc-900/60 px-2 py-0.5 font-mono text-[11px] text-zinc-400"
+                    className="inline-flex items-center rounded-md border border-zinc-800/80 bg-zinc-900/60 px-2.5 py-1 font-mono text-xs text-zinc-300"
                   >
                     {tag}
                   </span>
@@ -87,13 +87,13 @@ export default function ProjectCard({
           </div>
 
           {/* Actions */}
-          <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-zinc-800/60 pt-4">
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-zinc-800/60 pt-5">
             {inProgress ? (
               <ProjectInProgress />
             ) : (
               <>
                 {redirect && (
-                  <PrimaryButton href={redirect} className="px-3.5 py-1.5 text-xs">
+                  <PrimaryButton href={redirect} className="px-4 py-2 text-sm">
                     <span>
                       {buttonText
                         ? buttonText
@@ -102,9 +102,9 @@ export default function ProjectCard({
                           : "Abrir proyecto"}
                     </span>
                     {isExternal ? (
-                      <ExternalLink className="h-3.5 w-3.5 opacity-75" />
+                      <ExternalLink className="h-4 w-4 opacity-75" />
                     ) : (
-                      <ArrowUpRight className="h-3.5 w-3.5 opacity-75" />
+                      <ArrowUpRight className="h-4 w-4 opacity-75" />
                     )}
                   </PrimaryButton>
                 )}
@@ -114,9 +114,9 @@ export default function ProjectCard({
                     href={secondaryLink}
                     target={isSecondaryExternal ? "_blank" : undefined}
                     rel={isSecondaryExternal ? "noopener noreferrer" : undefined}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-transparent px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-800/50 hover:text-zinc-200"
+                    className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-transparent px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:bg-zinc-800/50 hover:text-white"
                   >
-                    {isGithubSecondary && <FaGithub className="h-3.5 w-3.5" />}
+                    {isGithubSecondary && <FaGithub className="h-4 w-4" />}
                     <span>{secondaryText}</span>
                   </Link>
                 )}

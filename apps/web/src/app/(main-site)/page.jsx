@@ -48,22 +48,24 @@ export default function App() {
     <>
       <PageTitleComponent />
 
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 pb-20 sm:gap-20 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-18 px-4 pb-24 sm:gap-24 sm:px-6 lg:px-8">
         {/* Core Capabilities */}
         <ArticleAnimation>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {featurePillars.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
                 <div
                   key={idx}
-                  className="rounded-xl border border-zinc-800/80 bg-zinc-900/25 p-5 transition-colors duration-200 hover:border-zinc-700/80 hover:bg-zinc-900/40"
+                  className="rounded-xl border border-zinc-800/80 bg-zinc-900/25 p-6 transition-colors duration-200 hover:border-zinc-700/80 hover:bg-zinc-900/45"
                 >
-                  <Icon className="mb-3 h-4 w-4 text-zinc-400" />
-                  <h2 className="text-sm font-semibold text-white">
+                  <div className="mb-4 inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/80 p-2.5 text-zinc-200">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h2 className="font-montserrat text-base sm:text-lg font-bold text-white">
                     {pillar.title}
                   </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-300">
                     {pillar.description}
                   </p>
                 </div>
@@ -73,23 +75,23 @@ export default function App() {
         </ArticleAnimation>
 
         {/* Featured Projects */}
-        <section className="flex flex-col gap-6">
+        <section className="flex flex-col gap-7">
           <ArticleAnimation>
-            <div className="flex items-end justify-between gap-4 border-b border-zinc-800/80 pb-3">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-zinc-800/80 pb-4">
               <div>
-                <h2 className="text-xl font-semibold tracking-tight text-white">
+                <h2 className="font-montserrat text-2xl sm:text-3xl font-bold tracking-tight text-white">
                   Proyectos destacados
                 </h2>
-                <p className="mt-0.5 text-xs sm:text-sm text-zinc-500">
+                <p className="mt-1 text-sm sm:text-base text-zinc-400">
                   Herramientas, frameworks y demos interactivas activas.
                 </p>
               </div>
               <Link
                 href="/projects"
-                className="inline-flex shrink-0 items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-400 transition-colors hover:text-white group"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm sm:text-base font-medium text-zinc-300 transition-colors hover:text-white group"
               >
                 <span>Ver todos</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
           </ArticleAnimation>
@@ -106,7 +108,7 @@ export default function App() {
             secondaryText="Más proyectos"
           />
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <SubprojectArticle
               compact
               redirect="/projects/interactive-chat"
@@ -130,7 +132,7 @@ export default function App() {
         </section>
 
         {/* Editorial Story */}
-        <section className="flex flex-col gap-14 border-t border-zinc-900 pt-12">
+        <section className="flex flex-col gap-16 border-t border-zinc-900 pt-14">
           <PhotoArticle
             badge="Trayectoria • +8 años"
             title="De servidores de Minecraft a arquitecturas web modernas"
@@ -158,22 +160,22 @@ export default function App() {
           >
             <Link
               href="/about"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 transition-colors hover:text-white group"
+              className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-zinc-200 transition-colors hover:text-white group"
             >
               <span>Más sobre mi trayectoria</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </PhotoArticle>
         </section>
 
         {/* Minimal Contact / Discord CTA */}
         <ArticleAnimation>
-          <section className="flex flex-col items-start justify-between gap-5 rounded-xl border border-zinc-800/80 bg-zinc-900/30 p-6 sm:flex-row sm:items-center sm:p-8">
-            <div className="space-y-1">
-              <h2 className="text-lg font-semibold tracking-tight text-white">
+          <section className="flex flex-col items-start justify-between gap-6 rounded-xl border border-zinc-800/80 bg-zinc-900/30 p-7 sm:flex-row sm:items-center sm:p-9">
+            <div className="space-y-1.5">
+              <h2 className="font-montserrat text-xl sm:text-2xl font-bold tracking-tight text-white">
                 ¿Tienes una idea o quieres charlar?
               </h2>
-              <p className="text-sm text-zinc-400">
+              <p className="text-sm sm:text-base text-zinc-300">
                 Pásate por Discord para hablar de código, compartir ideas o
                 seguir nuevos proyectos.
               </p>
@@ -183,9 +185,9 @@ export default function App() {
               href="https://discord.gg/B6nxVFaZuq"
               className="shrink-0"
             >
-              <FaDiscord className="h-4 w-4" />
+              <FaDiscord className="h-5 w-5" />
               <span>Unirse a Discord</span>
-              <ExternalLink className="h-3.5 w-3.5 opacity-70" />
+              <ExternalLink className="h-4 w-4 opacity-70" />
             </PrimaryButton>
           </section>
         </ArticleAnimation>

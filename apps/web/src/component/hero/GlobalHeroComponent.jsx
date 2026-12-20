@@ -30,33 +30,33 @@ export function HeroHighlight({ children, gradient, className, ...props }) {
 const HERO_VARIANTS = {
   home: {
     containerClassName:
-      "relative w-full pt-14 pb-10 sm:pt-20 sm:pb-14 isolate overflow-hidden",
+      "relative w-full pt-16 pb-12 sm:pt-24 sm:pb-16 isolate overflow-hidden",
     contentClassName:
-      "relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5",
+      "relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6",
     titleClassName:
-      "text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-white leading-[1.15]",
+      "font-montserrat text-4xl sm:text-5xl md:text-[3.5rem] font-bold tracking-tight text-white leading-[1.12] max-w-4xl",
     subtitleClassName:
-      "text-zinc-400 text-base sm:text-lg font-normal leading-relaxed max-w-2xl",
+      "text-zinc-300 text-lg sm:text-xl font-normal leading-relaxed max-w-2xl",
   },
   section: {
     containerClassName:
-      "relative w-full pt-12 pb-8 sm:pt-16 sm:pb-10 isolate overflow-hidden border-b border-zinc-900/80",
+      "relative w-full pt-14 pb-10 sm:pt-18 sm:pb-12 isolate overflow-hidden border-b border-zinc-900/80",
     contentClassName:
-      "relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3",
+      "relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4",
     titleClassName:
-      "text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white",
+      "font-montserrat text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white",
     subtitleClassName:
-      "text-zinc-400 text-sm sm:text-base font-normal leading-relaxed max-w-2xl",
+      "text-zinc-300 text-base sm:text-lg font-normal leading-relaxed max-w-2xl",
   },
   projects: {
     containerClassName:
-      "relative w-full pt-12 pb-8 sm:pt-16 sm:pb-10 isolate overflow-hidden border-b border-zinc-900/80",
+      "relative w-full pt-14 pb-10 sm:pt-18 sm:pb-12 isolate overflow-hidden border-b border-zinc-900/80",
     contentClassName:
-      "relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3",
+      "relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4",
     titleClassName:
-      "text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white",
+      "font-montserrat text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white",
     subtitleClassName:
-      "text-zinc-400 text-sm sm:text-base font-normal leading-relaxed max-w-2xl",
+      "text-zinc-300 text-base sm:text-lg font-normal leading-relaxed max-w-2xl",
   },
 };
 
@@ -113,7 +113,7 @@ export default function GlobalHeroComponent({
           )}
         >
           {eyebrow && (
-            <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+            <p className="font-mono text-xs sm:text-sm uppercase tracking-widest text-zinc-400">
               {eyebrow}
             </p>
           )}

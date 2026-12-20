@@ -95,11 +95,11 @@ export default function SubprojectsPage() {
         subtitle="Colección de frameworks, aplicaciones web en tiempo real y experimentos interactivos listos para probar."
       />
 
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 pb-20 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pb-24 sm:px-6 lg:px-8">
         {/* Category Filters */}
         <ArticleAnimation>
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-4">
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               {categories.map((cat) => {
                 const isActive = activeCategory === cat.id;
                 return (
@@ -107,7 +107,7 @@ export default function SubprojectsPage() {
                     key={cat.id}
                     type="button"
                     onClick={() => setActiveCategory(cat.id)}
-                    className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                       isActive
                         ? "border border-zinc-700 bg-zinc-800/80 text-white"
                         : "border border-transparent text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-200"
@@ -115,7 +115,7 @@ export default function SubprojectsPage() {
                   >
                     <span>{cat.label}</span>
                     <span
-                      className={`font-mono text-[11px] ${
+                      className={`font-mono text-xs ${
                         isActive ? "text-zinc-300" : "text-zinc-500"
                       }`}
                     >
@@ -126,14 +126,14 @@ export default function SubprojectsPage() {
               })}
             </div>
 
-            <span className="font-mono text-xs text-zinc-500">
+            <span className="font-mono text-xs sm:text-sm text-zinc-400">
               {filteredProjects.length} de {PROJECTS_DATA.length} proyectos
             </span>
           </div>
         </ArticleAnimation>
 
         {/* Project Cards */}
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-6">
           {filteredProjects.map((project) => (
             <SubprojectArticle
               key={project.id}

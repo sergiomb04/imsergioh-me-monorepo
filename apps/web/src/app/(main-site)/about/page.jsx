@@ -98,16 +98,16 @@ export default function AboutMePage() {
         subtitle="Un recorrido directo por cómo empecé a programar, las herramientas que utilizo en el día a día y lo que me motiva fuera de la pantalla."
       />
 
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-14 px-4 pb-20 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-4 pb-24 sm:px-6 lg:px-8">
         {/* Minimal Metadata Strip */}
         <ArticleAnimation>
           <dl className="grid grid-cols-2 gap-6 border-b border-zinc-800/80 pb-8 sm:grid-cols-4">
             {quickFacts.map((fact) => (
               <div key={fact.label}>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                <dt className="font-mono text-xs uppercase tracking-wider text-zinc-400">
                   {fact.label}
                 </dt>
-                <dd className="mt-1 text-base font-medium text-white">
+                <dd className="mt-1.5 font-montserrat text-lg sm:text-xl font-bold text-white">
                   {fact.value}
                 </dd>
               </div>
@@ -116,38 +116,38 @@ export default function AboutMePage() {
         </ArticleAnimation>
 
         {/* Editorial Timeline */}
-        <div className="relative border-l border-zinc-800/80 pl-6 sm:pl-10 space-y-16">
+        <div className="relative border-l border-zinc-800/80 pl-6 sm:pl-10 space-y-18">
           {journeyMilestones.map((item) => (
             <ArticleAnimation key={item.id}>
-              <article className="relative grid grid-cols-1 items-start gap-6 md:grid-cols-12 md:gap-10">
+              <article className="relative grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-12">
                 {/* Subtle Timeline Marker */}
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[28.5px] top-1.5 h-2 w-2 rounded-full border border-zinc-600 bg-[#07090d] sm:-left-[44.5px]"
+                  className="absolute -left-[28.5px] top-2 h-2 w-2 rounded-full border border-zinc-500 bg-[#07090d] sm:-left-[44.5px]"
                 />
 
                 {/* Copy */}
-                <div className="md:col-span-7 space-y-3">
-                  <p className="font-mono text-xs text-zinc-500">
+                <div className="md:col-span-7 space-y-3.5">
+                  <p className="font-mono text-xs sm:text-sm text-zinc-400">
                     {item.id} &mdash; {item.era}
                   </p>
 
-                  <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
+                  <h2 className="font-montserrat text-2xl sm:text-3xl font-bold tracking-tight text-white">
                     {item.title}
                   </h2>
 
-                  <p className="text-sm sm:text-base leading-relaxed text-zinc-400">
+                  <p className="text-base sm:text-[17px] leading-relaxed text-zinc-300">
                     {item.description}
                   </p>
 
                   {item.highlights.length > 0 && (
-                    <ul className="space-y-1.5 pt-1">
+                    <ul className="space-y-2 pt-1">
                       {item.highlights.map((h, i) => (
                         <li
                           key={i}
-                          className="flex items-start gap-2.5 text-sm text-zinc-400"
+                          className="flex items-start gap-3 text-sm sm:text-base text-zinc-300"
                         >
-                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-500" />
+                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" />
                           <span>{h}</span>
                         </li>
                       ))}
@@ -160,10 +160,10 @@ export default function AboutMePage() {
                         href={item.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-zinc-300 transition-colors hover:text-white"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 transition-colors hover:text-white"
                       >
                         <span>{item.linkLabel || "Abrir enlace"}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight className="h-4 w-4" />
                       </a>
                     </div>
                   )}
@@ -188,12 +188,12 @@ export default function AboutMePage() {
 
         {/* Calm Closing CTA */}
         <ArticleAnimation>
-          <section className="flex flex-col items-start justify-between gap-5 rounded-xl border border-zinc-800/80 bg-zinc-900/30 p-6 sm:flex-row sm:items-center sm:p-8">
-            <div className="space-y-1">
-              <h2 className="text-lg font-semibold tracking-tight text-white">
+          <section className="flex flex-col items-start justify-between gap-6 rounded-xl border border-zinc-800/80 bg-zinc-900/30 p-7 sm:flex-row sm:items-center sm:p-9">
+            <div className="space-y-1.5">
+              <h2 className="font-montserrat text-xl sm:text-2xl font-bold tracking-tight text-white">
                 ¿Seguimos hablando?
               </h2>
-              <p className="text-sm text-zinc-400">
+              <p className="text-sm sm:text-base text-zinc-300">
                 Si quieres comentar algún proyecto, compartir ideas o charlar
                 sobre desarrollo, únete a la comunidad en Discord.
               </p>
@@ -203,9 +203,9 @@ export default function AboutMePage() {
               href="https://discord.gg/B6nxVFaZuq"
               className="shrink-0"
             >
-              <FaDiscord className="h-4 w-4" />
+              <FaDiscord className="h-5 w-5" />
               <span>Unirse a Discord</span>
-              <ExternalLink className="h-3.5 w-3.5 opacity-70" />
+              <ExternalLink className="h-4 w-4 opacity-70" />
             </PrimaryButton>
           </section>
         </ArticleAnimation>

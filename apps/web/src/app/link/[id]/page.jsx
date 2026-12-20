@@ -158,19 +158,19 @@ export default async function ShortLinkPage({ params }) {
 
   if (!link) {
     return (
-      <div className="mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center px-6 py-16 text-center">
-        <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+      <div className="mx-auto flex min-h-[70vh] max-w-lg flex-col items-center justify-center px-6 py-16 text-center">
+        <p className="font-mono text-xs sm:text-sm uppercase tracking-widest text-zinc-400">
           Error 404
         </p>
-        <h1 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+        <h1 className="mt-2 font-montserrat text-3xl sm:text-4xl font-bold tracking-tight text-white">
           Enlace no disponible
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+        <p className="mt-3 text-base leading-relaxed text-zinc-300">
           El enlace corto solicitado no existe o fue eliminado.
         </p>
         <Link
           href="/"
-          className="mt-6 inline-flex items-center justify-center rounded-lg bg-white px-4 py-2 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
+          className="mt-7 inline-flex items-center justify-center rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200"
         >
           Volver al inicio
         </Link>
@@ -184,19 +184,19 @@ export default async function ShortLinkPage({ params }) {
   if (isPreviewBot(userAgent)) {
     return (
       <div className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-6 py-16 text-center">
-        <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+        <p className="font-mono text-xs sm:text-sm uppercase tracking-widest text-zinc-400">
           Enlace corto
         </p>
-        <h1 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+        <h1 className="mt-2 font-montserrat text-3xl sm:text-4xl font-bold tracking-tight text-white">
           {link.title || `/${link.shortId}`}
         </h1>
-        <p className="mt-2 text-sm text-zinc-400 break-all">
+        <p className="mt-3 text-base text-zinc-300 break-all">
           Destino: {link.targetUrl}
         </p>
         <a
           href={link.targetUrl}
           rel="noreferrer"
-          className="mt-6 inline-flex items-center justify-center rounded-lg bg-white px-4 py-2 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
+          className="mt-7 inline-flex items-center justify-center rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200"
         >
           Abrir enlace
         </a>
