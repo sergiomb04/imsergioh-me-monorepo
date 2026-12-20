@@ -6,6 +6,7 @@ import SubprojectArticle from "@/component/article/SubprojectArticle";
 import PageTitleComponent from "@/component/hero/PageTitleComponent";
 import ArticleAnimation from "@/component/animation/ArticleAnimation";
 import PrimaryButton from "@/component/button/PrimaryButton";
+import TechStackSection from "@/component/stack/TechStackSection";
 import {
   Code2,
   Cpu,
@@ -73,6 +74,9 @@ export default function App() {
             })}
           </div>
         </ArticleAnimation>
+
+        {/* Tech Stack */}
+        <TechStackSection />
 
         {/* Featured Projects */}
         <section className="flex flex-col gap-7">

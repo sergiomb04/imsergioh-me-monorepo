@@ -4,6 +4,7 @@ import Image from "next/image";
 import GlobalHeroComponent from "@/component/hero/GlobalHeroComponent";
 import PrimaryButton from "@/component/button/PrimaryButton";
 import ArticleAnimation from "@/component/animation/ArticleAnimation";
+import TechStackSection from "@/component/stack/TechStackSection";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { FaDiscord } from "react-icons/fa6";
 
@@ -114,6 +115,12 @@ export default function AboutMePage() {
             ))}
           </dl>
         </ArticleAnimation>
+
+        {/* Tech Stack */}
+        <TechStackSection
+          title="Tecnologías & Herramientas"
+          subtitle="Mi stack principal junto con las tecnologías, bases de datos e infraestructura que utilizo."
+        />
 
         {/* Editorial Timeline */}
         <div className="relative border-l border-zinc-800/80 pl-6 sm:pl-10 space-y-18">
