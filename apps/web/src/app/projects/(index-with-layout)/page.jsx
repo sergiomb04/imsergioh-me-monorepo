@@ -2,23 +2,8 @@
 
 import { useState, useMemo } from "react";
 import SubprojectArticle from "@/component/article/SubprojectArticle";
-import GlobalHeroComponent, {
-  HeroHighlight,
-} from "@/component/hero/GlobalHeroComponent";
+import GlobalHeroComponent from "@/component/hero/GlobalHeroComponent";
 import ArticleAnimation from "@/component/animation/ArticleAnimation";
-import {
-  Sparkles,
-  Layers,
-  Code2,
-  Cpu,
-  Zap,
-  Globe,
-  Radio,
-  ExternalLink,
-  MessageSquare,
-  Clock,
-} from "lucide-react";
-import { FaDiscord } from "react-icons/fa6";
 
 const PROJECTS_DATA = [
   {
@@ -27,15 +12,14 @@ const PROJECTS_DATA = [
     redirect: "https://github.com/sergiomb04/LiveState",
     backgroundImgUrl: "/img/example/live-state.png",
     title: "LiveState Framework",
-    subtitle: "Frontend Next.js (React) ⟷ Backend Java",
-    tags: ["Java", "Next.js", "WebSockets", "Fullstack", "Real-time"],
+    subtitle: "Next.js (React) ⟷ Java WebSockets",
+    tags: ["Java", "Next.js", "WebSockets", "Fullstack"],
     description:
       "Framework para crear experiencias interactivas en tiempo real sincronizando aplicaciones Next.js en el frontend con servidores Java en el backend mediante WebSockets.",
     buttonText: "Ver en GitHub",
     secondaryLink: "https://github.com/sergiomb04/LiveState",
-    secondaryText: "Documentación & Repo",
+    secondaryText: "Repositorio",
     inProgress: false,
-    glowColor: "rgba(16, 185, 129, 0.25)",
   },
   {
     id: "chat",
@@ -44,12 +28,11 @@ const PROJECTS_DATA = [
     backgroundImgUrl: "/img/example/chat.png",
     title: "Chat Interactivo en Tiempo Real",
     subtitle: "Mensajería instantánea global",
-    tags: ["WebSockets", "Real-time", "Chat Global", "Next.js"],
+    tags: ["WebSockets", "Tiempo real", "Next.js"],
     description:
-      "Una sala de chat global a tiempo real donde cualquiera puede conectarse e interactuar instantáneamente con otros usuarios activos sin registros pesados.",
-    buttonText: "Abrir Chat en vivo",
+      "Sala de chat global en tiempo real donde cualquier visitante puede conectarse y conversar al instante sin registros previos.",
+    buttonText: "Abrir chat",
     inProgress: false,
-    glowColor: "rgba(59, 130, 246, 0.25)",
   },
   {
     id: "blog",
@@ -58,13 +41,12 @@ const PROJECTS_DATA = [
       "https://blog.imsergioh.me/Herramienta-Blog-Gratuita/Introducci%C3%B3n-a-Articles-Web",
     backgroundImgUrl: "/img/example/blog.png",
     title: "Blog & Visualizador de Artículos",
-    subtitle: "Vibe coding para documentos Markdown",
-    tags: ["Markdown", "Artículos", "Vibe Coding", "Frontend"],
+    subtitle: "Documentación técnica en Markdown",
+    tags: ["Markdown", "Artículos", "Frontend"],
     description:
-      "Proyecto vibe-codeado diseñado para alojar, estructurar y renderizar artículos y documentación Markdown de forma rápida, limpia y responsive.",
-    buttonText: "Leer Artículos",
+      "Herramienta ligera para alojar, estructurar y leer documentación y artículos técnicos en Markdown con una interfaz limpia.",
+    buttonText: "Leer artículos",
     inProgress: false,
-    glowColor: "rgba(244, 63, 94, 0.25)",
   },
   {
     id: "counter",
@@ -72,32 +54,29 @@ const PROJECTS_DATA = [
     redirect: "/projects/counter",
     backgroundImgUrl: "/img/example/counter.png",
     title: "Contador Infinito",
-    subtitle: "Mini-herramienta de estado interactivo",
-    tags: ["React State", "Interactive", "Micro-Tool"],
+    subtitle: "Micro-herramienta interactiva",
+    tags: ["React State", "Atajos de teclado"],
     description:
-      "Contador interactivo para sumar números infinitamente y poner a prueba la reactividad del frontend de manera simple y divertida.",
-    buttonText: "Probar Contador",
+      "Contador interactivo con selector de incremento y soporte de teclado para probar reactividad de estado de forma directa.",
+    buttonText: "Abrir contador",
     inProgress: false,
-    glowColor: "rgba(245, 158, 11, 0.25)",
   },
 ];
 
 export default function SubprojectsPage() {
   const [activeCategory, setActiveCategory] = useState("all");
 
-  const projectsData = PROJECTS_DATA;
-
   const categories = [
-    { id: "all", label: "Todos los proyectos", count: projectsData.length },
+    { id: "all", label: "Todos", count: PROJECTS_DATA.length },
     {
       id: "apps",
       label: "Web Apps & Demos",
-      count: projectsData.filter((p) => p.category === "apps").length,
+      count: PROJECTS_DATA.filter((p) => p.category === "apps").length,
     },
     {
       id: "frameworks",
       label: "Frameworks & Herramientas",
-      count: projectsData.filter((p) => p.category === "frameworks").length,
+      count: PROJECTS_DATA.filter((p) => p.category === "frameworks").length,
     },
   ];
 
@@ -106,104 +85,39 @@ export default function SubprojectsPage() {
     return PROJECTS_DATA.filter((p) => p.category === activeCategory);
   }, [activeCategory]);
 
-  const stats = [
-    {
-      label: "DESPLIEGUES",
-      value: `${projectsData.length} Activos`,
-      icon: Radio,
-      color: "text-emerald-400",
-    },
-    {
-      label: "ENTORNO",
-      value: "Playground",
-      icon: Layers,
-      color: "text-cyan-400",
-    },
-    {
-      label: "STACK PRINCIPAL",
-      value: "Java & Next.js",
-      icon: Code2,
-      color: "text-indigo-400",
-    },
-    {
-      label: "EXPERIENCIA",
-      value: "Interactiva",
-      icon: Sparkles,
-      color: "text-amber-400",
-    }
-  ];
-
   return (
     <div className="flex flex-col gap-10">
       <GlobalHeroComponent
         variant="projects"
-        gradient="emerald"
-        title={
-          <div className="flex flex-col items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-1">
-              <Radio className="w-3 h-3" />
-              <span>Entorno de Pruebas & Demos</span>
-            </div>
-            <span>
-              DESPLIEGUES <HeroHighlight>ACTIVOS</HeroHighlight>
-            </span>
-          </div>
-        }
-        subtitle={
-          <>
-            Una colección de artefactos interactivos, mini-apps y experimentos
-            listos para probar. Rompe cosas, testea la lógica y juega un rato. 🎮
-          </>
-        }
+        gradient="projects"
+        eyebrow="Proyectos & Laboratorio"
+        title="Proyectos activos"
+        subtitle="Colección de frameworks, aplicaciones web en tiempo real y experimentos interactivos listos para probar."
       />
 
-      <div className="flex flex-col gap-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 w-full">
-        {/* Quick Stats Grid */}
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 pb-20 sm:px-6 lg:px-8">
+        {/* Category Filters */}
         <ArticleAnimation>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {stats.map((stat, idx) => {
-              const Icon = stat.icon;
-              return (
-                <div
-                  key={idx}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5 transition-[transform,border-color,background-color] duration-300 hover:border-emerald-500/30 hover:bg-white/[0.06] hover:-translate-y-1"
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-                      {stat.label}
-                    </span>
-                    <Icon className={`w-4 h-4 ${stat.color}`} />
-                  </div>
-                  <p className="text-lg sm:text-2xl font-black font-montserrat text-white">
-                    {stat.value}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </ArticleAnimation>
-
-        {/* Category Filters Bar */}
-        <ArticleAnimation>
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-4">
+            <div className="flex flex-wrap items-center gap-1.5">
               {categories.map((cat) => {
                 const isActive = activeCategory === cat.id;
                 return (
                   <button
                     key={cat.id}
+                    type="button"
                     onClick={() => setActiveCategory(cat.id)}
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${isActive
-                      ? "bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 shadow-md shadow-emerald-500/10"
-                      : "bg-white/[0.03] border border-white/10 text-gray-400 hover:text-white hover:bg-white/[0.08]"
-                      }`}
+                    className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                      isActive
+                        ? "border border-zinc-700 bg-zinc-800/80 text-white"
+                        : "border border-transparent text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-200"
+                    }`}
                   >
                     <span>{cat.label}</span>
                     <span
-                      className={`text-[10px] px-2 py-0.5 rounded-full ${isActive
-                        ? "bg-emerald-500/30 text-emerald-200"
-                        : "bg-white/10 text-gray-400"
-                        }`}
+                      className={`font-mono text-[11px] ${
+                        isActive ? "text-zinc-300" : "text-zinc-500"
+                      }`}
                     >
                       {cat.count}
                     </span>
@@ -212,15 +126,14 @@ export default function SubprojectsPage() {
               })}
             </div>
 
-            <span className="text-xs font-mono text-gray-400">
-              Mostrando {filteredProjects.length} de {projectsData.length}{" "}
-              despliegues
+            <span className="font-mono text-xs text-zinc-500">
+              {filteredProjects.length} de {PROJECTS_DATA.length} proyectos
             </span>
           </div>
         </ArticleAnimation>
 
-        {/* Projects List */}
-        <div className="flex flex-col gap-8">
+        {/* Project Cards */}
+        <div className="flex flex-col gap-5">
           {filteredProjects.map((project) => (
             <SubprojectArticle
               key={project.id}
@@ -234,7 +147,6 @@ export default function SubprojectsPage() {
               secondaryLink={project.secondaryLink}
               secondaryText={project.secondaryText}
               inProgress={project.inProgress}
-              glowColor={project.glowColor}
             />
           ))}
         </div>
@@ -242,4 +154,3 @@ export default function SubprojectsPage() {
     </div>
   );
 }
-
