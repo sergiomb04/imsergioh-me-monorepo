@@ -122,6 +122,7 @@ export default async function AdminPage() {
                 alt="SergioHub Logo"
                 width={64}
                 height={64}
+                quality={95}
                 className="relative rounded-2xl shadow-md"
               />
             </div>

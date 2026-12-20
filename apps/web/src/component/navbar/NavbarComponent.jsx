@@ -36,6 +36,7 @@ export default function NavbarComponent() {
             alt="SergioHub"
             width={48}
             height={48}
+            quality={95}
             className="rounded-lg transition-opacity duration-200 group-hover:opacity-90"
           />
           <span className="font-montserrat text-xl sm:text-2xl font-bold tracking-tight text-white">

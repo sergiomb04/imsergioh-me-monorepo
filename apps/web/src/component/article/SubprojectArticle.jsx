@@ -45,13 +45,9 @@ export default function ProjectCard({
               src={backgroundImgUrl}
               alt={bgImgAlt || title || "Vista previa del proyecto"}
               fill
-              sizes={
-                compact
-                  ? "(max-width: 768px) 100vw, 50vw"
-                  : "(max-width: 768px) 100vw, 340px"
-              }
+              quality={100}
+              sizes="(max-width: 640px) 100vw, 1920px"
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-              priority={false}
             />
           </div>
         )}

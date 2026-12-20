@@ -100,6 +100,7 @@ export default function FooterComponent() {
                 alt="SergioHub"
                 width={38}
                 height={38}
+                quality={95}
                 className="rounded-md"
               />
               <span className="font-montserrat text-lg font-bold tracking-tight text-white">
