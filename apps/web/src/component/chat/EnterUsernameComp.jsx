@@ -23,7 +23,7 @@ export default function EnterUsernameComp({ handleSetUsername }) {
 
   return (
     <div className="w-full max-w-sm mx-auto">
-      <div className="rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-6 flex flex-col gap-4 shadow-xl">
+      <div className="rounded-2xl border border-white/10 bg-neutral-900/90 p-6 flex flex-col gap-4 shadow-xl">
         <h2 className="text-lg font-bold font-montserrat text-white text-center">
           Chat Interactivo
         </h2>

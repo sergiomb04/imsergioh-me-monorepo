@@ -55,13 +55,10 @@ export default function AvailabilityBadge({
     >
       <span className={`relative flex ${dotSizes}`}>
         <span
-          className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-            isAvailable ? "bg-emerald-400" : "bg-amber-400"
-          }`}
-        />
-        <span
           className={`relative inline-flex rounded-full ${dotSizes} ${
-            isAvailable ? "bg-emerald-500" : "bg-amber-500"
+            isAvailable
+              ? "bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.75)]"
+              : "bg-amber-500 shadow-[0_0_6px_rgba(245,158,11,0.65)]"
           }`}
         />
       </span>

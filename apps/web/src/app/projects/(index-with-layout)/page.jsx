@@ -20,70 +20,72 @@ import {
 } from "lucide-react";
 import { FaDiscord } from "react-icons/fa6";
 
+const PROJECTS_DATA = [
+  {
+    id: "livestate",
+    category: "frameworks",
+    redirect: "https://github.com/sergiomb04/LiveState",
+    backgroundImgUrl: "/img/example/live-state.png",
+    title: "LiveState Framework",
+    subtitle: "Frontend Next.js (React) ⟷ Backend Java",
+    tags: ["Java", "Next.js", "WebSockets", "Fullstack", "Real-time"],
+    description:
+      "Framework para crear experiencias interactivas en tiempo real sincronizando aplicaciones Next.js en el frontend con servidores Java en el backend mediante WebSockets.",
+    buttonText: "Ver en GitHub",
+    secondaryLink: "https://github.com/sergiomb04/LiveState",
+    secondaryText: "Documentación & Repo",
+    inProgress: false,
+    glowColor: "rgba(16, 185, 129, 0.25)",
+  },
+  {
+    id: "chat",
+    category: "apps",
+    redirect: "/projects/interactive-chat",
+    backgroundImgUrl: "/img/example/chat.png",
+    title: "Chat Interactivo en Tiempo Real",
+    subtitle: "Mensajería instantánea global",
+    tags: ["WebSockets", "Real-time", "Chat Global", "Next.js"],
+    description:
+      "Una sala de chat global a tiempo real donde cualquiera puede conectarse e interactuar instantáneamente con otros usuarios activos sin registros pesados.",
+    buttonText: "Abrir Chat en vivo",
+    inProgress: false,
+    glowColor: "rgba(59, 130, 246, 0.25)",
+  },
+  {
+    id: "blog",
+    category: "frameworks",
+    redirect:
+      "https://blog.imsergioh.me/Herramienta-Blog-Gratuita/Introducci%C3%B3n-a-Articles-Web",
+    backgroundImgUrl: "/img/example/blog.png",
+    title: "Blog & Visualizador de Artículos",
+    subtitle: "Vibe coding para documentos Markdown",
+    tags: ["Markdown", "Artículos", "Vibe Coding", "Frontend"],
+    description:
+      "Proyecto vibe-codeado diseñado para alojar, estructurar y renderizar artículos y documentación Markdown de forma rápida, limpia y responsive.",
+    buttonText: "Leer Artículos",
+    inProgress: false,
+    glowColor: "rgba(244, 63, 94, 0.25)",
+  },
+  {
+    id: "counter",
+    category: "apps",
+    redirect: "/projects/counter",
+    backgroundImgUrl: "/img/example/counter.png",
+    title: "Contador Infinito",
+    subtitle: "Mini-herramienta de estado interactivo",
+    tags: ["React State", "Interactive", "Micro-Tool"],
+    description:
+      "Contador interactivo para sumar números infinitamente y poner a prueba la reactividad del frontend de manera simple y divertida.",
+    buttonText: "Probar Contador",
+    inProgress: false,
+    glowColor: "rgba(245, 158, 11, 0.25)",
+  },
+];
+
 export default function SubprojectsPage() {
   const [activeCategory, setActiveCategory] = useState("all");
 
-  const projectsData = [
-    {
-      id: "livestate",
-      category: "frameworks",
-      redirect: "https://github.com/sergiomb04/LiveState",
-      backgroundImgUrl: "/img/example/live-state.png",
-      title: "LiveState Framework",
-      subtitle: "Frontend Next.js (React) ⟷ Backend Java",
-      tags: ["Java", "Next.js", "WebSockets", "Fullstack", "Real-time"],
-      description:
-        "Framework para crear experiencias interactivas en tiempo real sincronizando aplicaciones Next.js en el frontend con servidores Java en el backend mediante WebSockets.",
-      buttonText: "Ver en GitHub",
-      secondaryLink: "https://github.com/sergiomb04/LiveState",
-      secondaryText: "Documentación & Repo",
-      inProgress: false,
-      glowColor: "rgba(16, 185, 129, 0.25)",
-    },
-    {
-      id: "chat",
-      category: "apps",
-      redirect: "/projects/interactive-chat",
-      backgroundImgUrl: "/img/example/chat.png",
-      title: "Chat Interactivo en Tiempo Real",
-      subtitle: "Mensajería instantánea global",
-      tags: ["WebSockets", "Real-time", "Chat Global", "Next.js"],
-      description:
-        "Una sala de chat global a tiempo real donde cualquiera puede conectarse e interactuar instantáneamente con otros usuarios activos sin registros pesados.",
-      buttonText: "Abrir Chat en vivo",
-      inProgress: false,
-      glowColor: "rgba(59, 130, 246, 0.25)",
-    },
-    {
-      id: "blog",
-      category: "frameworks",
-      redirect:
-        "https://blog.imsergioh.me/Herramienta-Blog-Gratuita/Introducci%C3%B3n-a-Articles-Web",
-      backgroundImgUrl: "/img/example/blog.png",
-      title: "Blog & Visualizador de Artículos",
-      subtitle: "Vibe coding para documentos Markdown",
-      tags: ["Markdown", "Artículos", "Vibe Coding", "Frontend"],
-      description:
-        "Proyecto vibe-codeado diseñado para alojar, estructurar y renderizar artículos y documentación Markdown de forma rápida, limpia y responsive.",
-      buttonText: "Leer Artículos",
-      inProgress: false,
-      glowColor: "rgba(244, 63, 94, 0.25)",
-    },
-    {
-      id: "counter",
-      category: "apps",
-      redirect: "/projects/counter",
-      backgroundImgUrl: "/img/example/counter.png",
-      title: "Contador Infinito",
-      subtitle: "Mini-herramienta de estado interactivo",
-      tags: ["React State", "Interactive", "Micro-Tool"],
-      description:
-        "Contador interactivo para sumar números infinitamente y poner a prueba la reactividad del frontend de manera simple y divertida.",
-      buttonText: "Probar Contador",
-      inProgress: false,
-      glowColor: "rgba(245, 158, 11, 0.25)",
-    },
-  ];
+  const projectsData = PROJECTS_DATA;
 
   const categories = [
     { id: "all", label: "Todos los proyectos", count: projectsData.length },
@@ -100,9 +102,9 @@ export default function SubprojectsPage() {
   ];
 
   const filteredProjects = useMemo(() => {
-    if (activeCategory === "all") return projectsData;
-    return projectsData.filter((p) => p.category === activeCategory);
-  }, [activeCategory, projectsData]);
+    if (activeCategory === "all") return PROJECTS_DATA;
+    return PROJECTS_DATA.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
 
   const stats = [
     {
@@ -139,7 +141,7 @@ export default function SubprojectsPage() {
         title={
           <div className="flex flex-col items-center gap-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-1">
-              <Radio className="w-3 h-3 animate-pulse" />
+              <Radio className="w-3 h-3" />
               <span>Entorno de Pruebas & Demos</span>
             </div>
             <span>
@@ -164,7 +166,7 @@ export default function SubprojectsPage() {
               return (
                 <div
                   key={idx}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-4 sm:p-5 transition-all duration-300 hover:border-emerald-500/30 hover:bg-white/[0.06] hover:-translate-y-1"
+                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5 transition-[transform,border-color,background-color] duration-300 hover:border-emerald-500/30 hover:bg-white/[0.06] hover:-translate-y-1"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
