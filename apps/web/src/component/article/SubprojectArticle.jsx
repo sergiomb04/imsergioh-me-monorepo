@@ -8,7 +8,7 @@ import Link from "next/link";
 
 export default function ProjectCard({
   backgroundImgUrl,
-  bgImgAlt = "Vista previa del proyecto",
+  bgImgAlt,
   title,
   subtitle,
   tags = [],
@@ -19,118 +19,112 @@ export default function ProjectCard({
   secondaryText = "Ver en GitHub",
   className = "",
   inProgress = false,
-  glowColor = "rgba(16, 185, 129, 0.2)",
+  compact = false,
 }) {
   const isExternal = /^https?:\/\//.test(redirect || "");
+  const isSecondaryExternal = /^https?:\/\//.test(secondaryLink || "");
   const isGithubSecondary = secondaryLink && /github\.com/i.test(secondaryLink);
 
   return (
-    <ArticleAnimation>
-      <div
-        className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/[0.06] via-white/[0.02] to-[#07090d] transition-colors duration-300 hover:border-white/25 hover:shadow-2xl hover:shadow-emerald-500/5 ${className}`}
+    <ArticleAnimation className="h-full">
+      <article
+        className={`group relative flex h-full overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-900/30 transition-colors duration-200 hover:border-zinc-700/80 hover:bg-zinc-900/50 ${
+          compact ? "flex-col" : "flex-col md:flex-row"
+        } ${className}`}
       >
-        {/* Glow ambient background spot (zero GPU filter blur cost) */}
-        <div
-          className="absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-35 group-hover:opacity-65 transition-opacity duration-500 pointer-events-none"
-          style={{
-            background: `radial-gradient(circle, ${glowColor} 0%, transparent 70%)`,
-          }}
-        />
-
-        <div className="flex flex-col lg:flex-row items-stretch">
-          {/* Image / Thumbnail Container */}
-          <div className="relative w-full lg:w-5/12 min-h-[220px] sm:min-h-[260px] overflow-hidden bg-black/40">
-            {backgroundImgUrl && (
-              <Image
-                src={backgroundImgUrl}
-                alt={bgImgAlt}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                priority={false}
-              />
-            )}
-            <div className="absolute inset-0 bg-linear-to-t lg:bg-linear-to-r from-[#07090d]/90 via-[#07090d]/40 to-transparent" />
+        {/* Thumbnail */}
+        {backgroundImgUrl && (
+          <div
+            className={`relative shrink-0 overflow-hidden bg-zinc-950 ${
+              compact
+                ? "aspect-[16/9] w-full border-b border-zinc-800/70"
+                : "aspect-[16/10] w-full border-b border-zinc-800/70 md:aspect-auto md:w-72 lg:w-80 md:border-b-0 md:border-r"
+            }`}
+          >
+            <Image
+              src={backgroundImgUrl}
+              alt={bgImgAlt || title || "Vista previa del proyecto"}
+              fill
+              sizes={
+                compact
+                  ? "(max-width: 768px) 100vw, 50vw"
+                  : "(max-width: 768px) 100vw, 340px"
+              }
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+              priority={false}
+            />
           </div>
+        )}
 
-          {/* Details & Actions Container */}
-          <div className="relative z-10 flex flex-col justify-between flex-1 p-6 sm:p-8 lg:p-10">
-            <div>
-              {/* Tags bar */}
-              {tags.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2 mb-4">
-                  {tags.map((tag, idx) => (
-                    <span
-                      key={idx}
-                      className="group/tag inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-linear-to-r from-white/[0.08] to-white/[0.04] border border-white/15 text-zinc-100 shadow-xs transition-colors duration-200 hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-200"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,1)] group-hover/tag:scale-125 transition-transform" />
-                      <span>{tag}</span>
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              {/* Title & Subtitle */}
-              <h3 className="text-2xl sm:text-3xl font-extrabold font-montserrat text-white tracking-tight group-hover:text-emerald-300 transition-colors">
+        {/* Content */}
+        <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+          <div className="space-y-3">
+            <div className="space-y-1">
+              <h3 className="font-montserrat text-xl sm:text-2xl font-bold tracking-tight text-white">
                 {title}
               </h3>
               {subtitle && (
-                <p className="text-xs sm:text-sm font-semibold text-emerald-400 mt-1">
-                  {subtitle}
-                </p>
-              )}
-
-              {/* Description */}
-              <p className="text-gray-300 text-sm sm:text-base leading-relaxed mt-3 max-w-2xl">
-                {description}
-              </p>
-            </div>
-
-            {/* Actions Bar */}
-            <div className="flex flex-wrap items-center gap-3 pt-6 mt-4 border-t border-white/10">
-              {inProgress ? (
-                <ProjectInProgress />
-              ) : (
-                <>
-                  {redirect && (
-                    <PrimaryButton
-                      href={redirect}
-                      className="inline-flex items-center gap-2 font-semibold text-sm px-5 py-2.5 shadow-lg shadow-white/5"
-                    >
-                      <span>
-                        {buttonText
-                          ? buttonText
-                          : isExternal
-                            ? "Abrir enlace"
-                            : "Probar app"}
-                      </span>
-                      {isExternal ? (
-                        <ExternalLink className="h-4 w-4 opacity-80" />
-                      ) : (
-                        <ArrowUpRight className="h-4 w-4 opacity-80" />
-                      )}
-                    </PrimaryButton>
-                  )}
-
-                  {secondaryLink && (
-                    <Link
-                      href={secondaryLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/30 text-zinc-300 hover:text-white transition-all"
-                    >
-                      {isGithubSecondary && <FaGithub className="h-4 w-4" />}
-                      <span>{secondaryText}</span>
-                      <ExternalLink className="h-3.5 w-3.5 opacity-60" />
-                    </Link>
-                  )}
-                </>
+                <p className="text-sm font-medium text-zinc-400">{subtitle}</p>
               )}
             </div>
+
+            <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
+              {description}
+            </p>
+
+            {tags.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {tags.map((tag, idx) => (
+                  <span
+                    key={idx}
+                    className="inline-flex items-center rounded-md border border-zinc-800/80 bg-zinc-900/60 px-2.5 py-1 font-mono text-xs text-zinc-300"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Actions */}
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-zinc-800/60 pt-5">
+            {inProgress ? (
+              <ProjectInProgress />
+            ) : (
+              <>
+                {redirect && (
+                  <PrimaryButton href={redirect} className="px-4 py-2 text-sm">
+                    <span>
+                      {buttonText
+                        ? buttonText
+                        : isExternal
+                          ? "Abrir enlace"
+                          : "Abrir proyecto"}
+                    </span>
+                    {isExternal ? (
+                      <ExternalLink className="h-4 w-4 opacity-75" />
+                    ) : (
+                      <ArrowUpRight className="h-4 w-4 opacity-75" />
+                    )}
+                  </PrimaryButton>
+                )}
+
+                {secondaryLink && (
+                  <Link
+                    href={secondaryLink}
+                    target={isSecondaryExternal ? "_blank" : undefined}
+                    rel={isSecondaryExternal ? "noopener noreferrer" : undefined}
+                    className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-transparent px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:bg-zinc-800/50 hover:text-white"
+                  >
+                    {isGithubSecondary && <FaGithub className="h-4 w-4" />}
+                    <span>{secondaryText}</span>
+                  </Link>
+                )}
+              </>
+            )}
           </div>
         </div>
-      </div>
+      </article>
     </ArticleAnimation>
   );
 }

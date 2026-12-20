@@ -1,42 +1,53 @@
-"use client"
+"use client";
 
 import Link from "next/link";
 
-export default function PrimaryButton({className, href, children = "BOTÓN", onClick}) {
-    const buttonClassName = `text-black bg-white hover:bg-gray-200 active:bg-gray-300 transition-colors py-2 px-4 rounded-full ${className || ""}`;
+export default function PrimaryButton({
+  className = "",
+  variant = "primary",
+  href,
+  children = "Continuar",
+  onClick,
+}) {
+  const variantClasses =
+    variant === "secondary"
+      ? "border border-zinc-800 bg-zinc-900/50 text-zinc-200 hover:border-zinc-700 hover:bg-zinc-800/70 hover:text-white"
+      : "bg-white text-zinc-950 hover:bg-zinc-200 active:bg-zinc-300";
 
-    if (href) {
-        const isExternal = /^https?:\/\//i.test(href);
+  const buttonClassName = `inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors duration-150 ${variantClasses} ${className}`;
 
-        if (isExternal) {
-            return (
-                <a
-                    className={buttonClassName}
-                    href={href}
-                    onClick={onClick}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    {children}
-                </a>
-            );
-        }
+  if (href) {
+    const isExternal = /^https?:\/\//i.test(href);
 
-        return (
-            <Link className={buttonClassName} href={href} onClick={onClick} scroll>
-                {children}
-            </Link>
-        );
+    if (isExternal) {
+      return (
+        <a
+          className={buttonClassName}
+          href={href}
+          onClick={onClick}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {children}
+        </a>
+      );
     }
 
     return (
-        <button
-            type="button"
-            className={buttonClassName}
-            onClick={onClick}
-            data-analytics="primary-button"
-        >
-            {children}
-        </button>
+      <Link className={buttonClassName} href={href} onClick={onClick} scroll>
+        {children}
+      </Link>
     );
+  }
+
+  return (
+    <button
+      type="button"
+      className={buttonClassName}
+      onClick={onClick}
+      data-analytics="primary-button"
+    >
+      {children}
+    </button>
+  );
 }
