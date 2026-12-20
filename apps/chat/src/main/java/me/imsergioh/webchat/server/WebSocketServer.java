@@ -1,15 +1,18 @@
 package me.imsergioh.webchat.server;
 
 import com.google.gson.Gson;
+import me.imsergioh.webchat.auth.ChatTokenVerifier;
 import me.imsergioh.webchat.instance.ClientConnection;
 import me.imsergioh.webchat.instance.Message;
 import me.imsergioh.webchat.instance.request.Request;
+import me.imsergioh.webchat.instance.request.RequestType;
 import me.imsergioh.webchat.manager.ConnectionsManager;
 import me.imsergioh.webchat.manager.MessagesManager;
 import org.java_websocket.WebSocket;
 import org.java_websocket.handshake.ClientHandshake;
 
 import java.net.InetSocketAddress;
+import java.util.Map;
 
 public class WebSocketServer extends org.java_websocket.server.WebSocketServer {
 
@@ -51,27 +54,80 @@ public class WebSocketServer extends org.java_websocket.server.WebSocketServer {
     public void onMessage(WebSocket webSocket, String message) {
         try {
             Request request = gson.fromJson(message, Request.class);
+            if (request == null || request.getType() == null) {
+                return;
+            }
+
             ClientConnection connection = ConnectionsManager.getConnection(webSocket);
+            if (connection == null) {
+                return;
+            }
+
             switch (request.getType()) {
-                case LOGOUT -> {
-                    ConnectionsManager.disconnect(webSocket);
-                }
+                case LOGOUT -> ConnectionsManager.disconnect(webSocket);
                 case ENTER -> {
-                    String username = request.getPayloadString("name");
-                    if (username == null || username.isEmpty()) return;
-                    connection.setUsername(username);
+                    String token = request.getPayloadString("token");
+                    ChatTokenVerifier.VerifiedUser verified = ChatTokenVerifier.verify(token);
+                    if (verified == null) {
+                        connection.sendRequest(new Request(
+                                RequestType.AUTH_STATUS,
+                                Map.of("authenticated", false, "reason", "invalid_token")
+                        ));
+                        return;
+                    }
+
+                    connection.authenticate(verified);
+                    connection.sendRequest(new Request(
+                            RequestType.AUTH_STATUS,
+                            Map.of(
+                                    "authenticated", true,
+                                    "discordId", verified.discordId(),
+                                    "username", verified.username()
+                            )
+                    ));
                     ConnectionsManager.broadcastMembers();
                 }
-                case MEMBERS -> {
-                    ConnectionsManager.sendActiveMembers(connection);
-                }
-                case MESSAGES -> {
-                    connection.sendMessages();
-                }
+                case MEMBERS -> ConnectionsManager.sendActiveMembers(connection);
+                case MESSAGES -> connection.sendMessages();
                 case SEND -> {
-                    Message chatMessage = request.getPayloadMessage(webSocket);
-                    if (chatMessage == null) return;
+                    // Also allow authenticating via token attached to SEND frame if not yet authenticated
+                    if (!connection.isAuthenticated()) {
+                        String token = request.getPayloadString("token");
+                        ChatTokenVerifier.VerifiedUser verified = ChatTokenVerifier.verify(token);
+                        if (verified != null) {
+                            connection.authenticate(verified);
+                            ConnectionsManager.broadcastMembers();
+                        }
+                    }
+
+                    if (!connection.isAuthenticated()) {
+                        connection.sendRequest(new Request(
+                                RequestType.ERROR,
+                                Map.of(
+                                        "code", "UNAUTHORIZED",
+                                        "message", "Debes iniciar sesión con Discord para enviar mensajes."
+                                )
+                        ));
+                        return;
+                    }
+
+                    String text = request.getPayloadMessageText();
+                    if (text == null || text.isBlank()) {
+                        return;
+                    }
+
+                    Message chatMessage = new Message(
+                            connection.getDiscordId(),
+                            connection.getUsername(),
+                            connection.getAvatar(),
+                            text
+                    );
+                    chatMessage.registerDate();
+                    chatMessage.checkAdmin(webSocket);
                     MessagesManager.register(chatMessage);
+                }
+                default -> {
+                    // Ignore client-sent server-only frame types
                 }
             }
         } catch (Exception e) {

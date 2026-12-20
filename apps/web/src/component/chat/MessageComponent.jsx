@@ -4,7 +4,17 @@ import React from "react";
 
 export default function MessageComponent({ message, currentUser }) {
   const ownerName = message?.owner || "Anónimo";
-  const isSelf = currentUser && ownerName.toLowerCase() === currentUser.toLowerCase();
+  const currentDiscordId =
+    typeof currentUser === "object" ? currentUser?.discord_id : null;
+  const currentUsername =
+    typeof currentUser === "object" ? currentUser?.username : currentUser;
+
+  const isSelf =
+    Boolean(currentDiscordId && message?.discordId === currentDiscordId) ||
+    Boolean(
+      currentUsername &&
+        ownerName.toLowerCase() === currentUsername.toLowerCase()
+    );
   const isAdmin = Boolean(message?.admin);
 
   let formattedDate = "";
@@ -31,13 +41,25 @@ export default function MessageComponent({ message, currentUser }) {
       }`}
     >
       <div className="flex justify-between items-center mb-1.5 gap-4">
-        <span
-          className={`text-xs sm:text-sm font-semibold tracking-wide ${
-            isAdmin ? "text-red-500 font-bold" : "text-neutral-300"
-          }`}
-        >
-          {isAdmin ? "[ADMIN]" : "[USER]"} - {ownerName} {isSelf && "(Tú)"}
-        </span>
+        <div className="flex items-center gap-2 min-w-0">
+          {message?.avatar && (
+            <img
+              src={message.avatar}
+              alt={ownerName}
+              width={20}
+              height={20}
+              referrerPolicy="no-referrer"
+              className="w-5 h-5 rounded-full object-cover border border-white/10 shrink-0"
+            />
+          )}
+          <span
+            className={`text-xs sm:text-sm font-semibold tracking-wide truncate ${
+              isAdmin ? "text-red-500 font-bold" : "text-neutral-300"
+            }`}
+          >
+            {isAdmin ? "[ADMIN]" : "[USER]"} - {ownerName} {isSelf && "(Tú)"}
+          </span>
+        </div>
         {formattedDate && (
           <span className="text-[11px] text-neutral-400 shrink-0 font-mono">
             {formattedDate}

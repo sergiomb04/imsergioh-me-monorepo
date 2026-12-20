@@ -14,9 +14,9 @@ public class MessagesManager {
 
     private static final List<Message> messageList = new ArrayList<>();
 
-    public static void register(Message message) {
+    public static synchronized void register(Message message) {
         if (messageList.size() >= MAX_MESSAGES) {
-            messageList.clear();
+            messageList.remove(0);
         }
         messageList.add(message);
         broadcast(message);
@@ -29,7 +29,7 @@ public class MessagesManager {
         });
     }
 
-    public static List<Message> getMessageList() {
-        return messageList;
+    public static synchronized List<Message> getMessageList() {
+        return new ArrayList<>(messageList);
     }
 }

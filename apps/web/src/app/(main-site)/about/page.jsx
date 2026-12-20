@@ -8,6 +8,7 @@ import TechStackSection from "@/component/stack/TechStackSection";
 import { usePersonalStats } from "@/lib/personalStats";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { FaDiscord } from "react-icons/fa6";
+import HideWhenInGuild from "@/component/discord/HideWhenInGuild";
 
 export default function AboutMePage() {
   const { age, yearsCoding } = usePersonalStats();
@@ -195,28 +196,30 @@ export default function AboutMePage() {
         </div>
 
         {/* Calm Closing CTA */}
-        <ArticleAnimation>
-          <section className="flex flex-col items-start justify-between gap-6 rounded-xl border border-zinc-800/80 bg-zinc-900/30 p-7 sm:flex-row sm:items-center sm:p-9">
-            <div className="space-y-1.5">
-              <h2 className="font-montserrat text-xl sm:text-2xl font-bold tracking-tight text-white">
-                ¿Seguimos hablando?
-              </h2>
-              <p className="text-sm sm:text-base text-zinc-300">
-                Si quieres comentar algún proyecto, compartir ideas o charlar
-                sobre desarrollo, únete a la comunidad en Discord.
-              </p>
-            </div>
+        <HideWhenInGuild>
+          <ArticleAnimation>
+            <section className="flex flex-col items-start justify-between gap-6 rounded-xl border border-zinc-800/80 bg-zinc-900/30 p-7 sm:flex-row sm:items-center sm:p-9">
+              <div className="space-y-1.5">
+                <h2 className="font-montserrat text-xl sm:text-2xl font-bold tracking-tight text-white">
+                  ¿Seguimos hablando?
+                </h2>
+                <p className="text-sm sm:text-base text-zinc-300">
+                  Si quieres comentar algún proyecto, compartir ideas o charlar
+                  sobre desarrollo, únete a la comunidad en Discord.
+                </p>
+              </div>
 
-            <PrimaryButton
-              href="https://discord.gg/B6nxVFaZuq"
-              className="shrink-0"
-            >
-              <FaDiscord className="h-5 w-5" />
-              <span>Unirse a Discord</span>
-              <ExternalLink className="h-4 w-4 opacity-70" />
-            </PrimaryButton>
-          </section>
-        </ArticleAnimation>
+              <PrimaryButton
+                href="https://discord.gg/B6nxVFaZuq"
+                className="shrink-0"
+              >
+                <FaDiscord className="h-5 w-5" />
+                <span>Unirse a Discord</span>
+                <ExternalLink className="h-4 w-4 opacity-70" />
+              </PrimaryButton>
+            </section>
+          </ArticleAnimation>
+        </HideWhenInGuild>
       </div>
     </div>
   );

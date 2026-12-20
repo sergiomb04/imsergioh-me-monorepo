@@ -1,41 +1,67 @@
-const rawChatWsUrl = process.env.NEXT_PUBLIC_CHAT_WS_URL || "wss://chat.imsergioh.me";
+const rawChatWsUrl =
+  process.env.NEXT_PUBLIC_CHAT_WS_URL || "wss://chat.imsergioh.me";
 const CHAT_WS_URL = rawChatWsUrl
   .replace(/^http:\/\//i, "ws://")
   .replace(/^https:\/\//i, "wss://");
 
-export function createChatSocket(username, onMessage) {
-    const socket = new WebSocket(CHAT_WS_URL);
+export function createChatSocket(authToken, onMessage, onStatusChange) {
+  const socket = new WebSocket(CHAT_WS_URL);
+  let closedByClient = false;
 
-    socket.onopen = () => {
-        console.log("✅ Conectado al servidor WebSocket");
+  socket.onopen = () => {
+    if (closedByClient) {
+      socket.close();
+      return;
+    }
 
-        const enterMsg = {
-            type: "ENTER",
-            payload: {name: username},
-        };
-        socket.send(JSON.stringify(enterMsg));
-    };
+    if (onStatusChange) onStatusChange("connected");
 
-    socket.onmessage = (event) => {
-        try {
-            const data = JSON.parse(event.data);
-            if (onMessage) onMessage(data);
-        } catch (e) {
-            console.error("❌ Error al parsear mensaje:", e);
-        }
-    };
+    if (authToken) {
+      socket.send(
+        JSON.stringify({
+          type: "ENTER",
+          payload: { token: authToken },
+        })
+      );
+    }
+  };
 
-    socket.onclose = () => {
-        console.log("🔌 Conexión cerrada");
-    };
+  socket.onmessage = (event) => {
+    if (closedByClient) return;
+    try {
+      const data = JSON.parse(event.data);
+      if (onMessage) onMessage(data);
+    } catch (e) {
+      console.error("Error al parsear mensaje:", e);
+    }
+  };
 
-    socket.onerror = (err) => {
-        console.error("⚠️ Error WebSocket:", err);
-    };
+  socket.onclose = () => {
+    if (!closedByClient && onStatusChange) {
+      onStatusChange("disconnected");
+    }
+  };
 
-    return {
-        socket,
-        send: (msg) => socket.send(JSON.stringify(msg)),
-        close: () => socket.close(),
-    };
+  socket.onerror = (err) => {
+    if (closedByClient) return;
+    console.error("Error WebSocket:", err);
+    if (onStatusChange) onStatusChange("error");
+  };
+
+  return {
+    socket,
+    send: (msg) => {
+      if (!closedByClient && socket.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify(msg));
+        return true;
+      }
+      return false;
+    },
+    close: () => {
+      closedByClient = true;
+      if (socket.readyState === WebSocket.OPEN) {
+        socket.close();
+      }
+    },
+  };
 }

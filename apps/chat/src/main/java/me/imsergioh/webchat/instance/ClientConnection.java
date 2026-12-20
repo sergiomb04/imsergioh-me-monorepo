@@ -1,35 +1,62 @@
 package me.imsergioh.webchat.instance;
 
 import com.google.gson.Gson;
+import me.imsergioh.webchat.auth.ChatTokenVerifier;
 import me.imsergioh.webchat.instance.request.Request;
 import me.imsergioh.webchat.instance.request.RequestType;
+import me.imsergioh.webchat.manager.ConnectionsManager;
 import me.imsergioh.webchat.manager.MessagesManager;
 import org.java_websocket.WebSocket;
 
+import java.time.Instant;
 import java.util.Map;
-import java.util.Random;
 
 public class ClientConnection {
 
     private static final Gson gson = new Gson();
 
     private final WebSocket connection;
-    private String username;
-
     private final String ip;
+
+    private boolean authenticated;
+    private String discordId;
+    private String username;
+    private String avatar;
+    private long tokenExpiresAt;
 
     public ClientConnection(WebSocket connection, String realIP) {
         this.connection = connection;
-        this.username = getRandomUserName();
         this.ip = realIP;
+        this.authenticated = false;
     }
 
     public void postLogin() {
         sendMessages();
+        ConnectionsManager.sendActiveMembers(this);
+    }
+
+    public void authenticate(ChatTokenVerifier.VerifiedUser user) {
+        this.authenticated = true;
+        this.discordId = user.discordId();
+        this.username = user.username();
+        this.avatar = user.avatar();
+        this.tokenExpiresAt = user.expiresAt();
+    }
+
+    public boolean isAuthenticated() {
+        if (!authenticated) {
+            return false;
+        }
+        if (Instant.now().getEpochSecond() >= tokenExpiresAt) {
+            this.authenticated = false;
+            return false;
+        }
+        return true;
     }
 
     public void logout() {
-        System.out.println("Disconnected " + username + " (" + ip + ")");
+        String label = username != null ? username : "read-only";
+        System.out.println("Disconnected " + label + " (" + ip + ")");
     }
 
     public void sendMessages() {
@@ -38,28 +65,31 @@ public class ClientConnection {
     }
 
     public void sendRequest(Request request) {
+        if (!connection.isOpen()) {
+            return;
+        }
         String jsonString = gson.toJson(request);
         connection.send(jsonString);
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
     }
 
     public WebSocket getConnection() {
         return connection;
     }
 
+    public String getDiscordId() {
+        return discordId;
+    }
+
     public String getUsername() {
         return username;
     }
 
-    public String getIp() {
-        return ip;
+    public String getAvatar() {
+        return avatar;
     }
 
-    public static String getRandomUserName() {
-        return "anonymous-" + new Random().nextInt(10_000);
+    public String getIp() {
+        return ip;
     }
 
 }

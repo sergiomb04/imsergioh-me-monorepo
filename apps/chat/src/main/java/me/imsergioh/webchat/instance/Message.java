@@ -20,15 +20,19 @@ public class Message {
         return DEFAULT_ADMIN_IPS;
     }
 
-    private final String owner, message;
+    private final String discordId;
+    private final String owner;
+    private final String avatar;
+    private final String message;
     private long date;
-
     private boolean admin;
 
-    public Message(String owner, String message) {
+    public Message(String discordId, String owner, String avatar, String message) {
+        this.discordId = discordId;
         this.owner = owner;
+        this.avatar = avatar;
         this.message = message;
-        admin = false;
+        this.admin = false;
     }
 
     public void registerDate() {
@@ -38,8 +42,11 @@ public class Message {
     public void checkAdmin(WebSocket conn) {
         admin = false;
         try {
-            String ip = ConnectionsManager.getConnection(conn).getIp();
-            if (ip != null && getAdminIps().contains(ip)) admin = true;
+            ClientConnection client = ConnectionsManager.getConnection(conn);
+            String ip = client != null ? client.getIp() : null;
+            if (ip != null && getAdminIps().contains(ip)) {
+                admin = true;
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -49,8 +56,16 @@ public class Message {
         return admin;
     }
 
+    public String getDiscordId() {
+        return discordId;
+    }
+
     public String getOwner() {
         return owner;
+    }
+
+    public String getAvatar() {
+        return avatar;
     }
 
     public String getMessage() {
