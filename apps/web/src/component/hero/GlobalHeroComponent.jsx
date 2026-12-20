@@ -1,7 +1,10 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import { getHeroGradientPreset, getHeroTextGradient } from "@/component/hero/heroThemes";
+import {
+  getHeroGradientPreset,
+  getHeroTextGradient,
+} from "@/component/hero/heroThemes";
 
 const HeroContext = createContext({
   gradient: "section",
@@ -12,24 +15,13 @@ export function useHeroTheme() {
   return useContext(HeroContext);
 }
 
-/**
- * Component to automatically highlight text with the current hero gradient
- */
-export function HeroHighlight({
-  children,
-  gradient,
-  className,
-  ...props
-}) {
+export function HeroHighlight({ children, gradient, className, ...props }) {
   const context = useHeroTheme();
   const themeName = gradient || context.gradient;
   const gradientClass = getHeroTextGradient(themeName);
 
   return (
-    <span
-      className={mergeClasses(gradientClass, className)}
-      {...props}
-    >
+    <span className={mergeClasses(gradientClass, className)} {...props}>
       {children}
     </span>
   );
@@ -38,31 +30,33 @@ export function HeroHighlight({
 const HERO_VARIANTS = {
   home: {
     containerClassName:
-      "flex flex-col align-middle justify-center w-full min-h-[22rem] sm:min-h-[26rem] md:min-h-[28rem] m-auto py-14 sm:py-18 md:py-20 relative isolate overflow-hidden",
+      "relative w-full pt-14 pb-10 sm:pt-20 sm:pb-14 isolate overflow-hidden",
     contentClassName:
-      "relative z-10 text-center space-y-6 sm:space-y-8 w-[92%] sm:w-[88%] max-w-5xl mx-auto px-4",
+      "relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5",
     titleClassName:
-      "text-4xl sm:text-5xl md:text-6xl lg:text-6xl font-extrabold font-montserrat tracking-tight text-white",
+      "text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-white leading-[1.15]",
     subtitleClassName:
-      "text-gray-200 text-lg sm:text-xl md:text-2xl font-medium font-montserrat max-w-3xl mx-auto",
+      "text-zinc-400 text-base sm:text-lg font-normal leading-relaxed max-w-2xl",
   },
   section: {
     containerClassName:
-      "flex flex-col align-middle justify-center w-full min-h-[14rem] sm:min-h-[16rem] md:h-64 m-auto py-8 relative isolate overflow-hidden",
-    contentClassName: "relative z-10 text-center space-y-3 w-[90%] sm:w-[85%] max-w-4xl mx-auto px-4",
+      "relative w-full pt-12 pb-8 sm:pt-16 sm:pb-10 isolate overflow-hidden border-b border-zinc-900/80",
+    contentClassName:
+      "relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3",
     titleClassName:
-      "text-3xl sm:text-4xl md:text-5xl font-extrabold font-montserrat tracking-tight text-white transition-all duration-300",
+      "text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white",
     subtitleClassName:
-      "text-gray-200 text-base sm:text-lg md:text-xl font-semibold font-montserrat transition-all duration-300 max-w-2xl mx-auto",
+      "text-zinc-400 text-sm sm:text-base font-normal leading-relaxed max-w-2xl",
   },
   projects: {
     containerClassName:
-      "flex flex-col align-middle justify-center w-full min-h-[14rem] sm:min-h-[16rem] md:h-64 m-auto py-8 relative isolate overflow-hidden",
-    contentClassName: "relative z-10 text-center space-y-3 w-[90%] sm:w-[85%] max-w-4xl mx-auto px-4",
+      "relative w-full pt-12 pb-8 sm:pt-16 sm:pb-10 isolate overflow-hidden border-b border-zinc-900/80",
+    contentClassName:
+      "relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3",
     titleClassName:
-      "text-3xl sm:text-4xl md:text-5xl font-extrabold font-montserrat tracking-tight text-white",
+      "text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white",
     subtitleClassName:
-      "text-gray-200 text-base sm:text-lg md:text-xl font-medium font-montserrat max-w-2xl mx-auto",
+      "text-zinc-400 text-sm sm:text-base font-normal leading-relaxed max-w-2xl",
   },
 };
 
@@ -73,6 +67,7 @@ function mergeClasses(...classes) {
 export default function GlobalHeroComponent({
   variant = "section",
   gradient,
+  eyebrow,
   containerClassName,
   backgroundClassName,
   backgroundStyle,
@@ -82,6 +77,7 @@ export default function GlobalHeroComponent({
   titleClassName,
   subtitle,
   subtitleClassName,
+  actions,
 }) {
   const selectedVariant = HERO_VARIANTS[variant] || HERO_VARIANTS.section;
   const activeGradient = gradient || variant;
@@ -95,13 +91,12 @@ export default function GlobalHeroComponent({
     <HeroContext.Provider
       value={{ gradient: activeGradient, preset: gradientPreset }}
     >
-      <div
+      <header
         className={mergeClasses(
           selectedVariant.containerClassName,
           containerClassName
         )}
       >
-        {/* Capa de gradiente ambiental suave */}
         <div
           className={mergeClasses(
             "absolute inset-0 pointer-events-none",
@@ -117,6 +112,12 @@ export default function GlobalHeroComponent({
             contentClassName
           )}
         >
+          {eyebrow && (
+            <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+              {eyebrow}
+            </p>
+          )}
+
           <h1
             className={mergeClasses(
               selectedVariant.titleClassName,
@@ -131,22 +132,23 @@ export default function GlobalHeroComponent({
               </>
             )}
           </h1>
+
           {subtitle && (
-            <h2
+            <div
               className={mergeClasses(
                 selectedVariant.subtitleClassName,
                 subtitleClassName
               )}
             >
               {subtitle}
-            </h2>
+            </div>
           )}
+
+          {actions && <div className="pt-2">{actions}</div>}
         </div>
-      </div>
+      </header>
     </HeroContext.Provider>
   );
 }
 
 GlobalHeroComponent.Highlight = HeroHighlight;
-
-
