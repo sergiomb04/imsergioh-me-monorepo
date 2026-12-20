@@ -5,17 +5,20 @@ import GlobalHeroComponent from "@/component/hero/GlobalHeroComponent";
 import PrimaryButton from "@/component/button/PrimaryButton";
 import ArticleAnimation from "@/component/animation/ArticleAnimation";
 import TechStackSection from "@/component/stack/TechStackSection";
+import { usePersonalStats } from "@/lib/personalStats";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { FaDiscord } from "react-icons/fa6";
 
 export default function AboutMePage() {
+  const { age, yearsCoding } = usePersonalStats();
+
   const journeyMilestones = [
     {
       id: "01",
       era: "Inicios & Pasión",
       title: "De plugins de Minecraft a arquitecturas backend",
       description:
-        "Todo empezó hace más de 8 años investigando cómo funcionaban los servidores y plugins de Minecraft por pura curiosidad. Con el tiempo profundicé en Java avanzado, sistemas concurrentes y desarrollo web moderno.",
+        `Todo empezó hace más de ${yearsCoding} años investigando cómo funcionaban los servidores y plugins de Minecraft por pura curiosidad. Con el tiempo profundicé en Java avanzado, sistemas concurrentes y desarrollo web moderno.`,
       highlights: [
         "Especialización en Java y servicios backend eficientes",
         "Divulgación y tutoriales técnicos en SergiohDev",
@@ -83,9 +86,9 @@ export default function AboutMePage() {
   ];
 
   const quickFacts = [
-    { label: "Experiencia", value: "+8 años" },
+    { label: "Experiencia", value: `+${yearsCoding} años` },
     { label: "Ubicación", value: "Suiza (CH)" },
-    { label: "Edad", value: "22 años" },
+    { label: "Edad", value: `${age} años` },
     { label: "Enfoque", value: "Java & Next.js" },
   ];
 

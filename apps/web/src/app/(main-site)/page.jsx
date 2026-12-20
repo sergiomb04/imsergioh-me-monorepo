@@ -7,6 +7,7 @@ import PageTitleComponent from "@/component/hero/PageTitleComponent";
 import ArticleAnimation from "@/component/animation/ArticleAnimation";
 import PrimaryButton from "@/component/button/PrimaryButton";
 import TechStackSection from "@/component/stack/TechStackSection";
+import { usePersonalStats } from "@/lib/personalStats";
 import {
   Code2,
   Cpu,
@@ -18,6 +19,8 @@ import {
 import { FaDiscord } from "react-icons/fa6";
 
 export default function App() {
+  const { age, yearsInSwitzerland, yearsCoding } = usePersonalStats();
+
   const featurePillars = [
     {
       icon: Code2,
@@ -138,7 +141,7 @@ export default function App() {
         {/* Editorial Story */}
         <section className="flex flex-col gap-16 border-t border-zinc-900 pt-14">
           <PhotoArticle
-            badge="Trayectoria • +8 años"
+            badge={`Trayectoria • +${yearsCoding} años`}
             title="De servidores de Minecraft a arquitecturas web modernas"
             description="Empecé por curiosidad investigando cómo funcionaban los servidores y plugins de Minecraft. Desde entonces me he especializado en Java a nivel avanzado y en el desarrollo de aplicaciones web rápidas y escalables."
             highlights={[
@@ -153,8 +156,8 @@ export default function App() {
           <PhotoArticle
             imgToRight
             badge="Perfil • Suiza"
-            title="Sergio, 22 años"
-            description="Español residiendo en Suiza desde hace más de 13 años. Disfruto resolviendo retos lógicos, creando herramientas prácticas y compartiendo aprendizajes con la comunidad."
+            title={`Sergio, ${age} años`}
+            description={`Español residiendo en Suiza desde hace más de ${yearsInSwitzerland} años. Disfruto resolviendo retos lógicos, creando herramientas prácticas y compartiendo aprendizajes con la comunidad.`}
             highlights={[
               "Aprendizaje autodidacta orientado a soluciones reales",
               "Divulgación técnica en el canal SergiohDev",
