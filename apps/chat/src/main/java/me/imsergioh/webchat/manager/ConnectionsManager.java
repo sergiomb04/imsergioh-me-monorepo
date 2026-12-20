@@ -69,6 +69,7 @@ public class ConnectionsManager {
             member.put("discordId", c.getDiscordId());
             member.put("username", c.getUsername());
             member.put("avatar", c.getAvatar());
+            member.put("admin", c.isAdmin());
             members.add(member);
         }
 

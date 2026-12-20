@@ -17,10 +17,13 @@ function base64UrlEncode(input: string | Buffer): string {
 
 /**
  * Generates a lightweight HS256 JWT signed with CHAT_AUTH_SECRET
- * so apps/chat (Java) can verify the user's Discord identity without
- * sharing sessions or touching a database.
+ * so apps/chat (Java) can verify the user's Discord identity and
+ * guild Administrator status without sharing sessions or touching a database.
  */
-export function createChatAuthToken(user: DiscordUser): {
+export function createChatAuthToken(
+  user: DiscordUser,
+  isAdmin = false
+): {
   token: string;
   expiresAt: number;
 } {
@@ -34,6 +37,7 @@ export function createChatAuthToken(user: DiscordUser): {
       discord_id: user.discord_id,
       username: user.username,
       avatar: user.avatar,
+      is_admin: Boolean(isAdmin),
       iat: now,
       exp,
     })

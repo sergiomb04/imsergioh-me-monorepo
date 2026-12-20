@@ -4,6 +4,12 @@ import React from "react";
 
 export default function MessageComponent({ message, currentUser }) {
   const ownerName = message?.owner || "Anónimo";
+  const discordId =
+    typeof message?.discordId === "string" && /^\d{15,22}$/.test(message.discordId)
+      ? message.discordId
+      : null;
+  const profileUrl = discordId ? `https://discord.com/users/${discordId}` : null;
+
   const currentDiscordId =
     typeof currentUser === "object" ? currentUser?.discord_id : null;
   const currentUsername =
@@ -57,7 +63,21 @@ export default function MessageComponent({ message, currentUser }) {
               isAdmin ? "text-red-500 font-bold" : "text-neutral-300"
             }`}
           >
-            {isAdmin ? "[ADMIN]" : "[USER]"} - {ownerName} {isSelf && "(Tú)"}
+            {isAdmin ? "[ADMIN]" : "[USER]"} -{" "}
+            {profileUrl ? (
+              <a
+                href={profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Abrir perfil de ${ownerName} en Discord`}
+                className="hover:underline underline-offset-2 focus:outline-none focus:underline"
+              >
+                {ownerName}
+              </a>
+            ) : (
+              ownerName
+            )}{" "}
+            {isSelf && "(Tú)"}
           </span>
         </div>
         {formattedDate && (

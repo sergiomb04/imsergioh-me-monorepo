@@ -22,6 +22,7 @@ public final class ChatTokenVerifier {
             String discordId,
             String username,
             String avatar,
+            boolean isAdmin,
             long expiresAt
     ) {
     }
@@ -65,6 +66,7 @@ public final class ChatTokenVerifier {
             String discordId = getAsString(payload, "discord_id");
             String username = getAsString(payload, "username");
             String avatar = getAsString(payload, "avatar");
+            boolean isAdmin = getAsBoolean(payload, "is_admin");
             long exp = getAsLong(payload, "exp");
 
             if (discordId == null || discordId.isBlank() || username == null || username.isBlank()) {
@@ -76,7 +78,7 @@ public final class ChatTokenVerifier {
                 return null;
             }
 
-            return new VerifiedUser(discordId, username, avatar, exp);
+            return new VerifiedUser(discordId, username, avatar, isAdmin, exp);
         } catch (Exception e) {
             return null;
         }
@@ -103,5 +105,13 @@ public final class ChatTokenVerifier {
             return 0L;
         }
         return el.getAsLong();
+    }
+
+    private static boolean getAsBoolean(JsonObject obj, String key) {
+        JsonElement el = obj.get(key);
+        if (el == null || el.isJsonNull()) {
+            return false;
+        }
+        return el.getAsBoolean();
     }
 }
