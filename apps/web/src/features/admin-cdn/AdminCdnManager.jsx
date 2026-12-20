@@ -181,9 +181,9 @@ export default function AdminCdnManager({ adminToken = "" }) {
       {/* Global Feedback Banner */}
       {feedback.message && (
         <div
-          className={`flex items-center justify-between rounded-2xl border p-4 backdrop-blur-md shadow-lg ${feedback.type === "error"
-            ? "border-rose-500/30 bg-rose-950/40 text-rose-200"
-            : "border-emerald-500/30 bg-emerald-950/40 text-emerald-200"
+          className={`flex items-center justify-between rounded-2xl border p-4 shadow-lg ${feedback.type === "error"
+            ? "border-rose-500/30 bg-rose-950/60 text-rose-200"
+            : "border-emerald-500/30 bg-emerald-950/60 text-emerald-200"
             }`}
         >
           <div className="flex items-center gap-3">
@@ -205,7 +205,7 @@ export default function AdminCdnManager({ adminToken = "" }) {
       )}
 
       {/* Upload Box */}
-      <section className="rounded-3xl border border-zinc-800/90 bg-zinc-950/70 p-6 sm:p-7 backdrop-blur-xl shadow-xl">
+      <section className="rounded-3xl border border-zinc-800/90 bg-zinc-950/90 p-6 sm:p-7 shadow-xl">
         <div className="flex items-center gap-3">
           <div className="rounded-xl border border-fuchsia-500/30 bg-fuchsia-500/15 p-2.5 text-fuchsia-300">
             <UploadCloud className="h-5 w-5" />
@@ -293,7 +293,7 @@ export default function AdminCdnManager({ adminToken = "" }) {
       </section>
 
       {/* Explorer Tree Section */}
-      <section className="rounded-3xl border border-zinc-800/90 bg-zinc-950/70 p-6 sm:p-7 backdrop-blur-xl shadow-xl">
+      <section className="rounded-3xl border border-zinc-800/90 bg-zinc-950/90 p-6 sm:p-7 shadow-xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
             <h2 className="font-montserrat text-lg font-bold text-white">
@@ -356,7 +356,7 @@ export default function AdminCdnManager({ adminToken = "" }) {
       {/* Image Preview Modal */}
       {previewImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
           onClick={() => setPreviewImage(null)}
         >
           <div

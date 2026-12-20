@@ -130,6 +130,15 @@ export function getConnectionState() {
   return socketManager.connectionState;
 }
 
+export function subscribeConnectionState(listener) {
+  socketManager.connectionListeners.add(listener);
+  listener(socketManager.connectionState);
+
+  return () => {
+    socketManager.connectionListeners.delete(listener);
+  };
+}
+
 export default function publish(channel, data) {
   sendAction("publish", {
     channel,

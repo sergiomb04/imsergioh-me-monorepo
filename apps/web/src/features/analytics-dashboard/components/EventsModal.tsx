@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   Activity,
@@ -42,6 +42,21 @@ interface EventsModalProps {
   session?: SessionInfo;
 }
 
+const INITIAL_VISIBLE_EVENTS = 80;
+const VISIBLE_EVENTS_STEP = 80;
+
+const EVENT_TIME_FORMATTER = new Intl.DateTimeFormat("es-ES", {
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+});
+
+const EVENT_DATE_FORMATTER = new Intl.DateTimeFormat("es-ES", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
+
 function formatEventTime(timestamp: number | string): {
   timeStr: string;
   dateStr: string;
@@ -57,16 +72,8 @@ function formatEventTime(timestamp: number | string): {
   const date = new Date(ms);
 
   return {
-    timeStr: date.toLocaleTimeString("es-ES", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-    }),
-    dateStr: date.toLocaleDateString("es-ES", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-    }),
+    timeStr: EVENT_TIME_FORMATTER.format(date),
+    dateStr: EVENT_DATE_FORMATTER.format(date),
     rawTs: ms,
   };
 }
@@ -114,12 +121,18 @@ export default function EventsModal({
   const [expandedIndices, setExpandedIndices] = useState<Record<number, boolean>>({});
   const [copiedId, setCopiedId] = useState(false);
   const [copiedMetadataIndex, setCopiedMetadataIndex] = useState<number | null>(null);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_EVENTS);
 
-  // Close on Escape key & lock body scroll
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  // Close on Escape key & lock body scroll once per modal lifecycle
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
+        onCloseRef.current();
       }
     };
 
@@ -131,7 +144,7 @@ export default function EventsModal({
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = originalOverflow;
     };
-  }, [onClose]);
+  }, []);
 
   // Copy session ID
   const copySessionId = () => {
@@ -234,28 +247,40 @@ export default function EventsModal({
     return { pageViews, linkClicks, otherEvents, total: events.length };
   }, [events]);
 
+  const visibleEvents = useMemo(
+    () => filteredEvents.slice(0, visibleCount),
+    [filteredEvents, visibleCount],
+  );
+  const remainingEventsCount = Math.max(0, filteredEvents.length - visibleEvents.length);
+
   const allExpanded = events.length > 0 && events.every((_, i) => expandedIndices[i]);
 
   if (typeof document === "undefined") return null;
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8 bg-black/80 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8 bg-black/85"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="events-modal-title"
     >
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl border border-zinc-800/90 bg-zinc-950/95 shadow-2xl shadow-black/90 backdrop-blur-2xl overflow-hidden"
+        className="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl border border-zinc-800/90 bg-zinc-950 shadow-2xl shadow-black/80 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Ambient Top Glow */}
-        <div className="pointer-events-none absolute -top-24 left-1/3 h-48 w-80 rounded-full bg-cyan-500/10 blur-[90px]" />
-        <div className="pointer-events-none absolute top-1/2 -right-24 h-48 w-80 rounded-full bg-indigo-500/10 blur-[90px]" />
+        {/* Static Ambient Glow (zero GPU blur filter cost) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 380px 190px at 38% 0%, rgba(6, 182, 212, 0.09), transparent 70%), radial-gradient(ellipse 340px 220px at 100% 50%, rgba(99, 102, 241, 0.08), transparent 70%)",
+          }}
+        />
 
         {/* Modal Header */}
-        <header className="relative z-10 shrink-0 border-b border-zinc-800/80 bg-zinc-950/80 px-5 py-4 sm:px-6 backdrop-blur-md">
+        <header className="relative z-10 shrink-0 border-b border-zinc-800/80 bg-zinc-950/95 px-5 py-4 sm:px-6">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 shadow-sm shadow-cyan-500/10">
@@ -278,7 +303,7 @@ export default function EventsModal({
                     >
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${session.status === "active"
-                          ? "bg-emerald-400 animate-pulse"
+                          ? "bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.75)]"
                           : "bg-zinc-500"
                           }`}
                       />
@@ -413,7 +438,7 @@ export default function EventsModal({
         </div>
 
         {/* Filters & Search Toolbar */}
-        <div className="relative z-10 shrink-0 border-b border-zinc-800/80 bg-zinc-950/80 px-5 py-3 sm:px-6 backdrop-blur-md">
+        <div className="relative z-10 shrink-0 border-b border-zinc-800/80 bg-zinc-950/95 px-5 py-3 sm:px-6">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
             {/* Search Input */}
             <div className="relative flex-1 min-w-[200px]">
@@ -421,14 +446,20 @@ export default function EventsModal({
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setVisibleCount(INITIAL_VISIBLE_EVENTS);
+                }}
                 placeholder="Buscar por evento, ruta (/projects), texto..."
                 className="w-full rounded-xl border border-zinc-800 bg-zinc-900/80 pl-9 pr-8 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 outline-none transition focus:border-cyan-400/60 focus:bg-zinc-900"
               />
               {searchQuery && (
                 <button
                   type="button"
-                  onClick={() => setSearchQuery("")}
+                  onClick={() => {
+                    setSearchQuery("");
+                    setVisibleCount(INITIAL_VISIBLE_EVENTS);
+                  }}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300"
                 >
                   <X className="h-3 w-3" />
@@ -442,7 +473,10 @@ export default function EventsModal({
               <div className="flex rounded-xl border border-zinc-800 bg-zinc-900/80 p-0.5 text-[11px]">
                 <button
                   type="button"
-                  onClick={() => setTypeFilter("ALL")}
+                  onClick={() => {
+                    setTypeFilter("ALL");
+                    setVisibleCount(INITIAL_VISIBLE_EVENTS);
+                  }}
                   className={`rounded-lg px-2.5 py-1 font-medium transition ${typeFilter === "ALL"
                     ? "bg-zinc-800 text-white shadow-xs"
                     : "text-zinc-400 hover:text-zinc-200"
@@ -452,7 +486,10 @@ export default function EventsModal({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setTypeFilter("PAGE_VIEW")}
+                  onClick={() => {
+                    setTypeFilter("PAGE_VIEW");
+                    setVisibleCount(INITIAL_VISIBLE_EVENTS);
+                  }}
                   className={`rounded-lg px-2.5 py-1 font-medium transition ${typeFilter === "PAGE_VIEW"
                     ? "bg-cyan-500/20 text-cyan-300 shadow-xs"
                     : "text-zinc-400 hover:text-zinc-200"
@@ -462,7 +499,10 @@ export default function EventsModal({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setTypeFilter("LINK_CLICK")}
+                  onClick={() => {
+                    setTypeFilter("LINK_CLICK");
+                    setVisibleCount(INITIAL_VISIBLE_EVENTS);
+                  }}
                   className={`rounded-lg px-2.5 py-1 font-medium transition ${typeFilter === "LINK_CLICK"
                     ? "bg-emerald-500/20 text-emerald-300 shadow-xs"
                     : "text-zinc-400 hover:text-zinc-200"
@@ -475,9 +515,10 @@ export default function EventsModal({
               {/* Sort Order Toggle */}
               <button
                 type="button"
-                onClick={() =>
-                  setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"))
-                }
+                onClick={() => {
+                  setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
+                  setVisibleCount(INITIAL_VISIBLE_EVENTS);
+                }}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900/80 px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition"
                 title="Cambiar orden temporal"
               >
@@ -528,7 +569,7 @@ export default function EventsModal({
               {/* Timeline Connector Rail */}
               <div className="absolute left-[11px] sm:left-[15px] top-4 bottom-4 w-px bg-linear-to-b from-cyan-500/40 via-zinc-800 to-zinc-900" />
 
-              {filteredEvents.map((item, displayIdx) => {
+              {visibleEvents.map((item, displayIdx) => {
                 const style = getEventStyle(item.event);
                 const IconComponent = style.icon;
                 const isExpanded = Boolean(expandedIndices[item.originalIndex]);
@@ -538,17 +579,24 @@ export default function EventsModal({
                 const metaUrl = typeof item.metadata?.url === "string" ? item.metadata.url : null;
 
                 return (
-                  <div key={`${item.originalIndex}-${displayIdx}`} className="relative group">
+                  <div
+                    key={`${item.originalIndex}-${displayIdx}`}
+                    className="relative group"
+                    style={{
+                      contentVisibility: "auto",
+                      containIntrinsicSize: "auto 112px",
+                    }}
+                  >
                     {/* Timeline Node Icon/Dot */}
                     <div
-                      className={`absolute -left-[30px] sm:-left-[34px] top-3.5 flex h-7 w-7 items-center justify-center rounded-full border-2 border-zinc-950 ${style.dotBg} shadow-md transition-transform duration-200 group-hover:scale-110`}
+                      className={`absolute -left-[30px] sm:-left-[34px] top-3.5 flex h-7 w-7 items-center justify-center rounded-full border-2 border-zinc-950 ${style.dotBg} shadow-md`}
                       title={`${style.label} (#${item.originalIndex + 1})`}
                     >
                       <IconComponent className="h-3.5 w-3.5 text-zinc-950 stroke-[2.5]" />
                     </div>
 
                     {/* Event Card */}
-                    <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-4 transition-all duration-200 hover:border-zinc-700 hover:bg-zinc-900/70 shadow-lg shadow-black/20">
+                    <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-4 transition-colors duration-150 hover:border-zinc-700 hover:bg-zinc-900/70">
                       {/* Card Top Row */}
                       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-2.5 flex-wrap">
@@ -678,6 +726,20 @@ export default function EventsModal({
                   </div>
                 );
               })}
+
+              {remainingEventsCount > 0 && (
+                <div className="pt-2 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleCount((prev) => prev + VISIBLE_EVENTS_STEP)
+                    }
+                    className="rounded-xl border border-zinc-800 bg-zinc-900/80 px-4 py-2 text-xs font-semibold text-zinc-300 transition-colors hover:border-cyan-500/40 hover:bg-zinc-900 hover:text-cyan-300"
+                  >
+                    Mostrar más eventos ({remainingEventsCount} restantes)
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </main>

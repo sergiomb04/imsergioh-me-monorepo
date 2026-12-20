@@ -94,7 +94,7 @@ export default function AdminShell({
     <div className="min-h-screen bg-[#07090d] text-zinc-100">
 
       {/* Top Bar for Mobile */}
-      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-zinc-800/80 bg-zinc-950/90 px-4 py-3 backdrop-blur-xl md:hidden">
+      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-zinc-800/80 bg-zinc-950 px-4 py-3 md:hidden">
         <Link href="/admin" className="flex items-center gap-2.5">
           <Image
             src="/img/better_logo.png"
@@ -129,7 +129,7 @@ export default function AdminShell({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-x-0 top-[57px] z-40 border-b border-zinc-800 bg-zinc-950/95 p-4 shadow-2xl backdrop-blur-2xl md:hidden">
+        <div className="fixed inset-x-0 top-[57px] z-40 border-b border-zinc-800 bg-zinc-950 p-4 shadow-2xl md:hidden">
           <nav className="flex flex-col gap-2">
             <div className="mb-2 px-2 text-[11px] font-bold uppercase tracking-widest text-zinc-600">
               Navegación Admin
@@ -175,7 +175,7 @@ export default function AdminShell({
       {/* Main Layout Container */}
       <div className="relative z-10 flex min-h-screen">
         {/* Desktop Sidebar */}
-        <aside className="hidden md:flex md:w-72 md:shrink-0 md:flex-col md:border-r md:border-zinc-800/80 md:bg-zinc-950/60 md:backdrop-blur-xl sticky top-0 h-screen overflow-y-auto">
+        <aside className="hidden md:flex md:w-72 md:shrink-0 md:flex-col md:border-r md:border-zinc-800/80 md:bg-[#080a0f] sticky top-0 h-screen overflow-y-auto">
           {/* Brand Header */}
           <div className="flex items-center justify-between border-b border-zinc-800/80 p-5 shrink-0">
             <Link href="/admin" className="flex items-center gap-3 group">
@@ -194,13 +194,10 @@ export default function AdminShell({
                 ) : (
                   <span className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3" title={isAvailable ? "Disponible" : "Ausente"}>
                     <span
-                      className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${
-                        isAvailable ? "bg-emerald-400" : "bg-amber-400"
-                      }`}
-                    ></span>
-                    <span
                       className={`relative inline-flex h-3 w-3 rounded-full border-2 border-zinc-950 ${
-                        isAvailable ? "bg-emerald-500" : "bg-amber-500"
+                        isAvailable
+                          ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.75)]"
+                          : "bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.65)]"
                       }`}
                     ></span>
                   </span>
@@ -309,7 +306,7 @@ export default function AdminShell({
         {/* Content Area */}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Main Top Header Banner */}
-          <div className="border-b border-zinc-800/60 bg-zinc-950/40 backdrop-blur-md px-4 py-3.5 sm:px-8">
+          <div className="border-b border-zinc-800/60 bg-[#080a0f] px-4 py-3.5 sm:px-8">
             <div className="mx-auto flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 {/* Route & Category */}
