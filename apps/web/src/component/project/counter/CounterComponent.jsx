@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Plus, Minus, RotateCcw } from "lucide-react";
 
+const COUNT_FORMATTER = new Intl.NumberFormat("es-ES");
+
 export default function CounterComponent() {
   const [count, setCount] = useState(0);
   const [step, setStep] = useState(1);
@@ -47,7 +49,7 @@ export default function CounterComponent() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [increaseCount, decreaseCount, resetCount]);
 
-  const formattedCount = new Intl.NumberFormat("es-ES").format(count);
+  const formattedCount = COUNT_FORMATTER.format(count);
 
   const getFontSizeClass = (textLength) => {
     if (textLength <= 6) return "text-5xl sm:text-6xl font-bold";
@@ -60,7 +62,7 @@ export default function CounterComponent() {
   return (
     <div className="w-full max-w-md flex flex-col gap-4">
       {/* Contenedor Principal */}
-      <div className="rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-6 flex flex-col gap-5 shadow-xl">
+      <div className="rounded-2xl border border-white/10 bg-neutral-900/90 p-6 flex flex-col gap-5 shadow-xl">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold font-montserrat text-white">
             Contador Infinito

@@ -27,12 +27,14 @@ export default function ProjectCard({
   return (
     <ArticleAnimation>
       <div
-        className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/[0.06] via-white/[0.02] to-transparent backdrop-blur-xl transition-all duration-500 hover:border-white/25 hover:shadow-2xl hover:shadow-emerald-500/5 ${className}`}
+        className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/[0.06] via-white/[0.02] to-[#07090d] transition-colors duration-300 hover:border-white/25 hover:shadow-2xl hover:shadow-emerald-500/5 ${className}`}
       >
-        {/* Glow ambient background spot */}
+        {/* Glow ambient background spot (zero GPU filter blur cost) */}
         <div
-          className="absolute -top-12 -right-12 w-60 h-60 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity duration-500 pointer-events-none"
-          style={{ backgroundColor: glowColor }}
+          className="absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-35 group-hover:opacity-65 transition-opacity duration-500 pointer-events-none"
+          style={{
+            background: `radial-gradient(circle, ${glowColor} 0%, transparent 70%)`,
+          }}
         />
 
         <div className="flex flex-col lg:flex-row items-stretch">
@@ -60,7 +62,7 @@ export default function ProjectCard({
                   {tags.map((tag, idx) => (
                     <span
                       key={idx}
-                      className="group/tag inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-linear-to-r from-white/[0.08] to-white/[0.04] border border-white/15 text-zinc-100 backdrop-blur-md shadow-xs transition-all duration-200 hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-200 hover:shadow-emerald-500/10 hover:-translate-y-0.5"
+                      className="group/tag inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-linear-to-r from-white/[0.08] to-white/[0.04] border border-white/15 text-zinc-100 shadow-xs transition-colors duration-200 hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-200"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,1)] group-hover/tag:scale-125 transition-transform" />
                       <span>{tag}</span>

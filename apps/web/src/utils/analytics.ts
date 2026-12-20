@@ -1,6 +1,13 @@
 import { sendAction } from "@/lib/livestate/src/realtime";
 
+let analyticsInitialized = false;
+
 export function initAnalytics() {
+  if (analyticsInitialized || typeof document === "undefined") {
+    return;
+  }
+  analyticsInitialized = true;
+
   document.addEventListener("click", (e) => {
     const target = e.target as HTMLElement;
 

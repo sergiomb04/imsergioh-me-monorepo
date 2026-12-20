@@ -19,7 +19,7 @@ export default function PhotoArticle({
 }) {
   const ImageCard = (
     <div className="w-full lg:w-[48%] flex justify-center items-center">
-      <div className="group relative w-full h-72 sm:h-96 overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-white/[0.02] backdrop-blur-md transition-all duration-500 hover:border-white/25 hover:shadow-indigo-500/10">
+      <div className="group relative w-full h-72 sm:h-96 overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-white/[0.02] transition-colors duration-300 hover:border-white/25 hover:shadow-indigo-500/10">
         <Image
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           src={imgSrc}
@@ -31,7 +31,7 @@ export default function PhotoArticle({
         
         {imgAlt && (
           <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-            <span className="text-xs font-semibold text-white/90 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
+            <span className="text-xs font-semibold text-white/95 bg-black/80 px-3 py-1.5 rounded-xl border border-white/10">
               {imgAlt}
             </span>
           </div>
@@ -42,11 +42,13 @@ export default function PhotoArticle({
 
   const ContentCard = (
     <div className="w-full lg:w-[52%]">
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/[0.06] via-white/[0.02] to-transparent backdrop-blur-xl p-6 sm:p-9 transition-all duration-300 hover:border-white/20 hover:shadow-2xl">
-        {/* Glow ambient background spot */}
+      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/[0.06] via-white/[0.02] to-[#07090d] p-6 sm:p-9 transition-colors duration-300 hover:border-white/20 hover:shadow-2xl">
+        {/* Glow ambient background spot (zero GPU filter blur cost) */}
         <div
-          className="absolute top-0 right-0 -mr-16 -mt-16 w-48 h-48 rounded-full blur-3xl opacity-30 pointer-events-none"
-          style={{ backgroundColor: glowColor }}
+          className="absolute top-0 right-0 -mr-24 -mt-24 w-80 h-80 rounded-full opacity-50 pointer-events-none"
+          style={{
+            background: `radial-gradient(circle, ${glowColor} 0%, transparent 70%)`,
+          }}
         />
 
         {badge && (

@@ -40,10 +40,9 @@ export default function AppClientShell({ children }) {
           richColors={false}
           toastOptions={{
             style: {
-              background: "rgba(9, 9, 11, 0.95)",
+              background: "rgba(9, 9, 11, 0.98)",
               color: "#f4f4f5",
               border: "1px solid rgba(255, 255, 255, 0.12)",
-              backdropFilter: "blur(16px)",
               boxShadow: "0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 20px 0 rgba(6, 182, 212, 0.08)",
               borderRadius: "16px",
               padding: "14px 16px",

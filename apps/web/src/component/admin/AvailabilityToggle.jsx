@@ -22,7 +22,7 @@ export default function AvailabilityToggle({
     if (isLoading) {
       return (
         <div
-          className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-4 sm:p-5 backdrop-blur-sm shadow-sm ${className}`}
+          className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-zinc-800/80 bg-zinc-900/50 p-4 sm:p-5 shadow-sm ${className}`}
         >
           <div className="flex items-center gap-3">
             <span className="font-montserrat text-sm font-semibold text-white">
@@ -44,7 +44,7 @@ export default function AvailabilityToggle({
 
     return (
       <div
-        className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-4 sm:p-5 backdrop-blur-sm shadow-sm transition-all duration-200 ${className}`}
+        className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-zinc-800/80 bg-zinc-900/50 p-4 sm:p-5 shadow-sm transition-colors duration-200 ${className}`}
       >
         <div className="flex items-center gap-3">
           <span className="font-montserrat text-sm font-semibold text-white">
@@ -58,12 +58,11 @@ export default function AvailabilityToggle({
             }`}
           >
             <span className="relative flex h-2 w-2">
-              {isAvailable && (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              )}
               <span
                 className={`relative inline-flex rounded-full h-2 w-2 ${
-                  isAvailable ? "bg-emerald-500" : "bg-zinc-500"
+                  isAvailable
+                    ? "bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.75)]"
+                    : "bg-zinc-500"
                 }`}
               />
             </span>
@@ -142,13 +141,10 @@ export default function AvailabilityToggle({
       >
         <span className="relative flex h-2 w-2">
           <span
-            className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-              isAvailable ? "bg-emerald-400" : "bg-amber-400"
-            }`}
-          />
-          <span
             className={`relative inline-flex rounded-full h-2 w-2 ${
-              isAvailable ? "bg-emerald-500" : "bg-amber-500"
+              isAvailable
+                ? "bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.75)]"
+                : "bg-amber-500 shadow-[0_0_6px_rgba(245,158,11,0.65)]"
             }`}
           />
         </span>

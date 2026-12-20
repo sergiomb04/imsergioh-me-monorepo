@@ -261,9 +261,9 @@ export default function AdminLinksManager() {
       {/* Feedback banner */}
       {feedback.message && (
         <div
-          className={`flex items-center justify-between rounded-2xl border p-4 backdrop-blur-md shadow-lg transition-all animate-fadeIn ${feedback.type === "error"
-            ? "border-rose-500/30 bg-rose-950/40 text-rose-200"
-            : "border-emerald-500/30 bg-emerald-950/40 text-emerald-200"
+          className={`flex items-center justify-between rounded-2xl border p-4 shadow-lg transition-colors ${feedback.type === "error"
+            ? "border-rose-500/30 bg-rose-950/60 text-rose-200"
+            : "border-emerald-500/30 bg-emerald-950/60 text-emerald-200"
             }`}
         >
           <div className="flex items-center gap-3">
@@ -286,7 +286,7 @@ export default function AdminLinksManager() {
 
       {/* Overview Stats */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="flex items-center gap-4 rounded-2xl border border-zinc-800/80 bg-zinc-950/60 p-4.5 backdrop-blur-md shadow-lg">
+        <div className="flex items-center gap-4 rounded-2xl border border-zinc-800/80 bg-zinc-950/90 p-4.5 shadow-lg">
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-emerald-400">
             <Link2 className="h-5 w-5" />
           </div>
@@ -301,7 +301,7 @@ export default function AdminLinksManager() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 rounded-2xl border border-zinc-800/80 bg-zinc-950/60 p-4.5 backdrop-blur-md shadow-lg">
+        <div className="flex items-center gap-4 rounded-2xl border border-zinc-800/80 bg-zinc-950/90 p-4.5 shadow-lg">
           <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3 text-cyan-400">
             <BarChart3 className="h-5 w-5" />
           </div>
@@ -316,7 +316,7 @@ export default function AdminLinksManager() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 rounded-2xl border border-zinc-800/80 bg-zinc-950/60 p-4.5 backdrop-blur-md shadow-lg">
+        <div className="flex items-center gap-4 rounded-2xl border border-zinc-800/80 bg-zinc-950/90 p-4.5 shadow-lg">
           <div className="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3 text-indigo-400">
             <Clock className="h-5 w-5" />
           </div>
@@ -335,7 +335,7 @@ export default function AdminLinksManager() {
 
 
       {/* Links List Section */}
-      <section className="rounded-3xl border border-zinc-800/90 bg-zinc-950/70 p-6 sm:p-7 backdrop-blur-xl shadow-xl">
+      <section className="rounded-3xl border border-zinc-800/90 bg-zinc-950/90 p-6 sm:p-7 shadow-xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
             <h2 className="font-montserrat text-lg font-bold text-white">
@@ -564,7 +564,7 @@ export default function AdminLinksManager() {
       </section>
 
       {/* Traffic Log Section */}
-      <section className="rounded-3xl border border-zinc-800/90 bg-zinc-950/70 p-6 sm:p-7 backdrop-blur-xl shadow-xl">
+      <section className="rounded-3xl border border-zinc-800/90 bg-zinc-950/90 p-6 sm:p-7 shadow-xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
             <h2 className="font-montserrat text-lg font-bold text-white">
@@ -669,11 +669,11 @@ export default function AdminLinksManager() {
       {/* Create Link Modal */}
       {isCreateOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
           onClick={() => setIsCreateOpen(false)}
         >
           <div
-            className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950/95 p-6 sm:p-7 shadow-2xl backdrop-blur-xl"
+            className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 p-6 sm:p-7 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}

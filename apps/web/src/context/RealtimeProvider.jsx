@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   connect,
   getConnectionState,
   sendAction,
+  subscribeConnectionState,
 } from "@/lib/livestate/src/realtime";
 import { RealtimeContext } from "@/context/AnalyticsContext";
 
@@ -12,31 +13,34 @@ const realtimeUrl =
   process.env.NEXT_PUBLIC_LIVESTATE_URL || "https://livestate.imsergioh.me";
 
 export function RealtimeProvider({ children, token }) {
-  const [connectionState, setConnectionState] = useState("closed");
+  const [connectionState, setConnectionState] = useState(() =>
+    getConnectionState()
+  );
 
   useEffect(() => {
     connect(`${realtimeUrl.replace(/\/$/, "")}/realtime`, token);
   }, [token]);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setConnectionState(getConnectionState());
-    }, 100);
-
-    return () => clearInterval(interval);
+    return subscribeConnectionState((nextState) => {
+      setConnectionState(nextState);
+    });
   }, []);
 
-  const send = (action, data) => {
+  const send = useCallback((action, data) => {
     sendAction(action, data);
-  };
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({
+      send,
+      connectionState,
+    }),
+    [send, connectionState]
+  );
 
   return (
-    <RealtimeContext.Provider
-      value={{
-        send,
-        connectionState,
-      }}
-    >
+    <RealtimeContext.Provider value={contextValue}>
       {children}
     </RealtimeContext.Provider>
   );

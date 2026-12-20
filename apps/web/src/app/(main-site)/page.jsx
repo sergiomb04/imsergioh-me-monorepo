@@ -70,7 +70,7 @@ export default function App() {
               return (
                 <div
                   key={idx}
-                  className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-5 transition-all duration-300 ${pillar.border} hover:bg-white/[0.06] hover:-translate-y-1 hover:shadow-xl`}
+                  className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-[transform,border-color,background-color] duration-300 ${pillar.border} hover:bg-white/[0.06] hover:-translate-y-1 hover:shadow-xl`}
                 >
                   <div className="flex items-center justify-between mb-3">
                     <div className="p-2 rounded-xl bg-white/[0.05] border border-white/10">
@@ -194,7 +194,7 @@ export default function App() {
 
         {/* Community & Discord CTA */}
         <ArticleAnimation>
-          <div className="relative overflow-hidden rounded-3xl border border-indigo-500/30 bg-linear-to-br from-indigo-950/30 via-purple-950/20 to-[#07090d] backdrop-blur-xl p-8 sm:p-12 text-center flex flex-col items-center gap-6 shadow-2xl">
+          <div className="relative overflow-hidden rounded-3xl border border-indigo-500/30 bg-linear-to-br from-indigo-950/35 via-purple-950/25 to-[#07090d] p-8 sm:p-12 text-center flex flex-col items-center gap-6 shadow-2xl">
             <div className="p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
               <FaDiscord className="w-8 h-8" />
             </div>

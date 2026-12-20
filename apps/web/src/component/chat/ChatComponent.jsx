@@ -55,7 +55,7 @@ export default function ChatComponent({ username, onLogout }) {
   return (
     <div className="w-full max-w-4xl flex flex-col gap-3">
       {/* Contenedor Principal */}
-      <div className="rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-md p-4 sm:p-5 flex flex-col gap-3.5 shadow-xl">
+      <div className="rounded-2xl border border-white/10 bg-neutral-900/90 p-4 sm:p-5 flex flex-col gap-3.5 shadow-xl">
         {/* Cabecera de Usuario */}
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center gap-2.5">

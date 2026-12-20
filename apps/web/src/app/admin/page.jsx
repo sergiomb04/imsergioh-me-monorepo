@@ -66,7 +66,7 @@ export default async function AdminPage() {
                   <Link
                     key={mod.href}
                     href={mod.href}
-                    className="group relative flex flex-col justify-between rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-700/80 hover:bg-zinc-900/70 shadow-sm hover:shadow-md"
+                    className="group relative flex flex-col justify-between rounded-2xl border border-zinc-800/80 bg-zinc-900/50 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-700/80 hover:bg-zinc-900/80 shadow-sm hover:shadow-md"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
@@ -102,7 +102,7 @@ export default async function AdminPage() {
         <div className="mb-6 flex justify-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950/60 px-4 py-1.5 text-xs font-medium text-zinc-400 backdrop-blur-md transition hover:border-zinc-700 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950 px-4 py-1.5 text-xs font-medium text-zinc-400 transition hover:border-zinc-700 hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Volver a SergioHub</span>
@@ -110,7 +110,7 @@ export default async function AdminPage() {
         </div>
 
         {/* Login Card */}
-        <section className="relative overflow-hidden rounded-3xl border border-zinc-800/90 bg-zinc-950/80 p-8 shadow-2xl shadow-black/80 backdrop-blur-2xl">
+        <section className="relative overflow-hidden rounded-3xl border border-zinc-800/90 bg-zinc-950 p-8 shadow-2xl shadow-black/80">
           {/* Card subtle top glow line */}
           <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-zinc-600/50 to-transparent" />
 
