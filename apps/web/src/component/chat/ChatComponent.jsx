@@ -169,6 +169,8 @@ export default function ChatComponent({
                   key={member.discordId || `${member.username}-${i}`}
                   name={member.username}
                   avatar={member.avatar}
+                  discordId={member.discordId}
+                  isAdmin={Boolean(member.admin)}
                   isCurrentUser={
                     Boolean(
                       user?.discord_id && member.discordId === user.discord_id

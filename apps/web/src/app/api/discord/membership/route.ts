@@ -4,7 +4,7 @@ import {
   DISCORD_SESSION_COOKIE_NAME,
   verifyDiscordSessionToken,
 } from "@/lib/discordAuth";
-import { checkDiscordGuildMembership } from "@/lib/discord-guild";
+import { getDiscordGuildMemberStatus } from "@/lib/discord-guild";
 
 export async function GET() {
   const cookieStore = await cookies();
@@ -13,7 +13,7 @@ export async function GET() {
 
   if (!user) {
     return NextResponse.json(
-      { isInGuild: false, authenticated: false },
+      { isInGuild: false, isAdmin: false, authenticated: false },
       {
         headers: {
           "Cache-Control": "no-store",
@@ -22,10 +22,12 @@ export async function GET() {
     );
   }
 
-  const isInGuild = await checkDiscordGuildMembership(user.discord_id);
+  const { isInGuild, isAdmin } = await getDiscordGuildMemberStatus(
+    user.discord_id
+  );
 
   return NextResponse.json(
-    { isInGuild, authenticated: true },
+    { isInGuild, isAdmin, authenticated: true },
     {
       headers: {
         "Cache-Control": "private, max-age=60",

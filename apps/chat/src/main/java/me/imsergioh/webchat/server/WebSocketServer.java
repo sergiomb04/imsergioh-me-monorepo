@@ -82,7 +82,8 @@ public class WebSocketServer extends org.java_websocket.server.WebSocketServer {
                             Map.of(
                                     "authenticated", true,
                                     "discordId", verified.discordId(),
-                                    "username", verified.username()
+                                    "username", verified.username(),
+                                    "admin", verified.isAdmin()
                             )
                     ));
                     ConnectionsManager.broadcastMembers();
@@ -120,10 +121,10 @@ public class WebSocketServer extends org.java_websocket.server.WebSocketServer {
                             connection.getDiscordId(),
                             connection.getUsername(),
                             connection.getAvatar(),
-                            text
+                            text,
+                            connection.isAdmin()
                     );
                     chatMessage.registerDate();
-                    chatMessage.checkAdmin(webSocket);
                     MessagesManager.register(chatMessage);
                 }
                 default -> {

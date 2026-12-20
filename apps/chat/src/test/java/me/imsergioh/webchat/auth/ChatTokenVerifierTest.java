@@ -28,10 +28,10 @@ class ChatTokenVerifierTest {
     }
 
     @Test
-    void verifiesValidToken() throws Exception {
+    void verifiesValidTokenWithAdminFlag() throws Exception {
         long exp = Instant.now().getEpochSecond() + 3600;
         String payload = String.format(
-                "{\"discord_id\":\"123456789012345678\",\"username\":\"imsergioh\",\"avatar\":\"https://cdn.discordapp.com/avatars/123/abc.png\",\"exp\":%d}",
+                "{\"discord_id\":\"123456789012345678\",\"username\":\"imsergioh\",\"avatar\":\"https://cdn.discordapp.com/avatars/123/abc.png\",\"is_admin\":true,\"exp\":%d}",
                 exp
         );
         String token = signJwt("{\"alg\":\"HS256\",\"typ\":\"JWT\"}", payload, SECRET);
@@ -41,7 +41,22 @@ class ChatTokenVerifierTest {
         assertEquals("123456789012345678", user.discordId());
         assertEquals("imsergioh", user.username());
         assertEquals("https://cdn.discordapp.com/avatars/123/abc.png", user.avatar());
+        assertTrue(user.isAdmin());
         assertEquals(exp, user.expiresAt());
+    }
+
+    @Test
+    void defaultsIsAdminToFalseWhenMissing() throws Exception {
+        long exp = Instant.now().getEpochSecond() + 3600;
+        String payload = String.format(
+                "{\"discord_id\":\"123456789012345678\",\"username\":\"guest\",\"avatar\":null,\"exp\":%d}",
+                exp
+        );
+        String token = signJwt("{\"alg\":\"HS256\",\"typ\":\"JWT\"}", payload, SECRET);
+
+        ChatTokenVerifier.VerifiedUser user = ChatTokenVerifier.verifyWithSecret(token, SECRET);
+        assertNotNull(user);
+        assertFalse(user.isAdmin());
     }
 
     @Test
