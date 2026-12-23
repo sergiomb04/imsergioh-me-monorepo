@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -15,8 +15,30 @@ import {
   X,
   ShieldCheck,
   ChevronRight,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
 import GoogleLogoutButton from "@/component/admin/GoogleLogoutButton";
+
+const SIDEBAR_COLLAPSED_KEY = "admin_sidebar_collapsed";
+const SIDEBAR_COLLAPSED_EVENT = "admin-sidebar-collapsed-change";
+
+function subscribeSidebarCollapsed(callback) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(SIDEBAR_COLLAPSED_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(SIDEBAR_COLLAPSED_EVENT, callback);
+  };
+}
+
+function getSidebarCollapsedSnapshot() {
+  try {
+    return localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
 
 const NAV_ITEMS = [
   {
@@ -68,9 +90,24 @@ export default function AdminShell({
 }) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const collapsed = useSyncExternalStore(
+    subscribeSidebarCollapsed,
+    getSidebarCollapsedSnapshot,
+    () => false
+  );
   const { available, loading } = useAvailability();
   const isLoading = loading || available === null;
   const isAvailable = Boolean(available);
+
+  const toggleCollapsed = () => {
+    const next = !collapsed;
+    try {
+      localStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(next));
+    } catch {
+      // ignore storage errors
+    }
+    window.dispatchEvent(new Event(SIDEBAR_COLLAPSED_EVENT));
+  };
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -176,11 +213,25 @@ export default function AdminShell({
       {/* Main Layout Container */}
       <div className="relative z-10 flex min-h-screen">
         {/* Desktop Sidebar */}
-        <aside className="hidden md:flex md:w-72 md:shrink-0 md:flex-col md:border-r md:border-zinc-800/80 md:bg-[#080a0f] sticky top-0 h-screen overflow-y-auto">
+        <aside
+          className={`hidden md:flex md:flex-col md:border-r md:border-zinc-800/80 md:bg-[#080a0f] fixed left-0 top-0 bottom-0 z-30 h-screen overflow-y-auto overflow-x-hidden transition-[width] duration-200 ease-in-out ${
+            collapsed ? "md:w-20" : "md:w-72"
+          }`}
+        >
           {/* Brand Header */}
-          <div className="flex items-center justify-between border-b border-zinc-800/80 p-5 shrink-0">
-            <Link href="/admin" className="flex items-center gap-3 group">
-              <div className="relative">
+          <div
+            className={`flex border-b border-zinc-800/80 shrink-0 ${
+              collapsed
+                ? "flex-col items-center gap-3 px-2 py-4"
+                : "items-center justify-between p-5"
+            }`}
+          >
+            <Link
+              href="/admin"
+              className={`flex items-center group ${collapsed ? "justify-center" : "gap-3 min-w-0"}`}
+              title={collapsed ? "SergioHub - Panel de Control" : undefined}
+            >
+              <div className="relative shrink-0">
                 <Image
                   src="/img/better_logo.png"
                   alt="SergioHub Logo"
@@ -205,27 +256,46 @@ export default function AdminShell({
                   </span>
                 )}
               </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-montserrat text-base font-bold text-white tracking-tight">
-                    SergioHub
-                  </span>
-                  <ShieldCheck className="h-3.5 w-3.5 text-zinc-500" />
+              {!collapsed && (
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-montserrat text-base font-bold text-white tracking-tight truncate">
+                      SergioHub
+                    </span>
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                  </div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 truncate">
+                    Panel de Control
+                  </p>
                 </div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-                  Panel de Control
-                </p>
-              </div>
+              )}
             </Link>
+
+            <button
+              type="button"
+              onClick={toggleCollapsed}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-800/80 bg-zinc-900/60 text-zinc-400 hover:border-zinc-700 hover:bg-zinc-800/80 hover:text-zinc-100 transition"
+              title={collapsed ? "Expandir navegación" : "Contraer navegación"}
+              aria-label={collapsed ? "Expandir navegación" : "Contraer navegación"}
+              aria-expanded={!collapsed}
+            >
+              {collapsed ? (
+                <PanelLeftOpen className="h-4 w-4" />
+              ) : (
+                <PanelLeftClose className="h-4 w-4" />
+              )}
+            </button>
           </div>
 
           {/* Navigation Links */}
-          <div className="flex flex-1 flex-col justify-between p-4">
+          <div className={`flex flex-1 flex-col justify-between ${collapsed ? "p-3" : "p-4"}`}>
             <div className="space-y-6">
               <div>
-                <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-zinc-600">
-                  Módulos de Sistema
-                </p>
+                {!collapsed && (
+                  <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-zinc-600">
+                    Módulos de Sistema
+                  </p>
+                )}
                 <nav className="space-y-1.5">
                   {NAV_ITEMS.map((item) => {
                     const active = isItemActive(pathname, item.href);
@@ -235,23 +305,29 @@ export default function AdminShell({
                       <Link
                         key={item.href}
                         href={item.href}
-                        className={`group relative flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-200 ${active
+                        title={collapsed ? item.label : undefined}
+                        aria-label={collapsed ? item.label : undefined}
+                        className={`group relative flex items-center rounded-xl text-sm font-medium transition-all duration-200 ${
+                          collapsed
+                            ? "justify-center px-0 py-2.5"
+                            : "justify-between px-3.5 py-2.5"
+                        } ${active
                           ? "border border-zinc-700/80 bg-zinc-800/60 text-white shadow-sm font-semibold"
                           : "border border-transparent text-zinc-400 hover:border-zinc-800/80 hover:bg-zinc-900/60 hover:text-zinc-200"
                           }`}
                       >
                         <div className="flex items-center gap-3">
                           <Icon
-                            className={`h-4 w-4 transition-colors duration-200 ${active
+                            className={`h-4 w-4 shrink-0 transition-colors duration-200 ${active
                               ? "text-zinc-200"
                               : "text-zinc-500 group-hover:text-zinc-300"
                               }`}
                           />
-                          <span>{item.label}</span>
+                          {!collapsed && <span className="truncate">{item.label}</span>}
                         </div>
-                        {item.badge && (
+                        {!collapsed && item.badge && (
                           <span
-                            className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold tracking-wide ${active
+                            className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold tracking-wide ${active
                               ? "bg-zinc-700 text-zinc-300"
                               : "bg-zinc-800/80 text-zinc-500 group-hover:bg-zinc-700/80 group-hover:text-zinc-400"
                               }`}
@@ -265,32 +341,42 @@ export default function AdminShell({
                 </nav>
               </div>
 
-              <div>
-                <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-zinc-600">
-                  Accesos Directos
-                </p>
+              <div className={collapsed ? "border-t border-zinc-800/80 pt-4" : ""}>
+                {!collapsed && (
+                  <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-zinc-600">
+                    Accesos Directos
+                  </p>
+                )}
                 <div className="space-y-1.5">
                   <Link
                     href="/"
                     target="_blank"
-                    className="flex items-center justify-between rounded-xl border border-transparent px-3.5 py-2 text-xs font-medium text-zinc-400 hover:border-zinc-800/80 hover:bg-zinc-900/40 hover:text-zinc-200 transition"
+                    title={collapsed ? "Web Pública" : undefined}
+                    aria-label={collapsed ? "Web Pública" : undefined}
+                    className={`flex items-center rounded-xl border border-transparent text-xs font-medium text-zinc-400 hover:border-zinc-800/80 hover:bg-zinc-900/40 hover:text-zinc-200 transition ${
+                      collapsed ? "justify-center px-0 py-2.5" : "justify-between px-3.5 py-2"
+                    }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <Globe className="h-3.5 w-3.5 text-zinc-500" />
-                      <span>Web Pública</span>
+                      <Globe className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                      {!collapsed && <span>Web Pública</span>}
                     </div>
-                    <ChevronRight className="h-3 w-3 text-zinc-600" />
+                    {!collapsed && <ChevronRight className="h-3 w-3 shrink-0 text-zinc-600" />}
                   </Link>
                   <Link
                     href="/projects"
                     target="_blank"
-                    className="flex items-center justify-between rounded-xl border border-transparent px-3.5 py-2 text-xs font-medium text-zinc-400 hover:border-zinc-800/80 hover:bg-zinc-900/40 hover:text-zinc-200 transition"
+                    title={collapsed ? "Despliegues Activos" : undefined}
+                    aria-label={collapsed ? "Despliegues Activos" : undefined}
+                    className={`flex items-center rounded-xl border border-transparent text-xs font-medium text-zinc-400 hover:border-zinc-800/80 hover:bg-zinc-900/40 hover:text-zinc-200 transition ${
+                      collapsed ? "justify-center px-0 py-2.5" : "justify-between px-3.5 py-2"
+                    }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <LayoutDashboard className="h-3.5 w-3.5 text-zinc-500" />
-                      <span>Despliegues Activos</span>
+                      <LayoutDashboard className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                      {!collapsed && <span>Despliegues Activos</span>}
                     </div>
-                    <ChevronRight className="h-3 w-3 text-zinc-600" />
+                    {!collapsed && <ChevronRight className="h-3 w-3 shrink-0 text-zinc-600" />}
                   </Link>
                 </div>
               </div>
@@ -299,14 +385,18 @@ export default function AdminShell({
             {/* Sidebar Footer */}
             <div className="space-y-3 pt-4 border-t border-zinc-800/80 shrink-0">
               <div className="flex items-center justify-between pt-1">
-                <GoogleLogoutButton className="w-full" />
+                <GoogleLogoutButton className="w-full" compact={collapsed} />
               </div>
             </div>
           </div>
         </aside>
 
         {/* Content Area */}
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div
+          className={`flex min-w-0 flex-1 flex-col transition-[padding] duration-200 ease-in-out ${
+            collapsed ? "md:pl-20" : "md:pl-72"
+          }`}
+        >
           {/* Main Top Header Banner */}
           <div className="border-b border-zinc-800/60 bg-[#080a0f] px-4 py-3.5 sm:px-8">
             <div className="mx-auto flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

@@ -135,7 +135,7 @@ public class AnalyticsRealtimeService {
         int page = adminSession == null ? 1 : adminSession.getSessionsPage();
 
         snapshot.put("summary", analyticsQueryService.getSummary());
-        snapshot.put("sessions", analyticsQueryService.listSessions(null, null, null, null, page, 20));
+        snapshot.put("sessions", analyticsQueryService.listSessions(null, null, null, null, page, 10));
         snapshot.put("timeseries", analyticsQueryService.getTimeseries(null, null, "hour", null));
         snapshot.put("topPaths", analyticsQueryService.getTopPaths(10));
         snapshot.put("eventDistribution", analyticsQueryService.getEventDistribution());
