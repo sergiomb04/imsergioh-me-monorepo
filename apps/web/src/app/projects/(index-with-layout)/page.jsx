@@ -46,6 +46,23 @@ const PROJECTS_DATA = [
     description:
       "Herramienta ligera para alojar, estructurar y leer documentación y artículos técnicos en Markdown con una interfaz limpia.",
     buttonText: "Leer artículos",
+    secondaryLink: "https://github.com/sergiomb04/Articles-Web",
+    secondaryText: "Repositorio",
+    inProgress: false,
+  },
+  {
+    id: "personal-website",
+    category: "apps",
+    redirect: "/",
+    backgroundImgUrl: "/img/example/web.png",
+    title: "Sitio Web Personal",
+    subtitle: "Presentación profesional y proyectos",
+    tags: ["Next.js", "React", "Tailwind CSS"],
+    description:
+      "Sitio web personal para presentar mi trayectoria profesional y proyectos destacados.",
+    buttonText: "Ver sitio",
+    secondaryLink: "https://github.com/sergiomb04/imsergioh-me-monorepo",
+    secondaryText: "Repositorio",
     inProgress: false,
   },
   {
